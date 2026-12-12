@@ -106,16 +106,16 @@ function saleCalc(price,first,extra,tax,rate){
  const net=round(price*(1-first/100)*(1-extra/100)),taxAmount=round(net*tax/100),total=round(net+taxAmount);
  return {net,taxAmount,total,off:100*(1-(1-first/100)*(1-extra/100)),twd:Number.isFinite(rate)&&rate>0?Math.round(total*rate):null};
 }
-function refreshSale(){const v=saleCalc(numberInput('sale-price'),numberInput('sale-first'),numberInput('sale-extra'),numberInput('sale-tax'),numberInput('fx-rate'));$('sale-usd').textContent=v?money(v.total,'USD'):'—';$('sale-twd').textContent=v?(v.twd===null?'台幣：請先設定匯率':'約 NT$'+v.twd.toLocaleString('zh-TW')):'—';$('sale-detail').textContent=v?'折後未稅 '+money(v.net,'USD')+'｜稅額 '+money(v.taxAmount,'USD')+'｜實際折扣 '+v.off.toFixed(1)+'% OFF':'請輸入有效金額及百分比';}
+function refreshSale(){const rate=numberInput('fx-rate'),v=saleCalc(numberInput('sale-price'),numberInput('sale-first'),numberInput('sale-extra'),numberInput('sale-tax'),rate);$('sale-twd').textContent='';if(!v){$('sale-usd').textContent='—';$('sale-detail').textContent='請輸入有效金額及百分比';return;}if(v.twd===null){$('sale-usd').textContent='—';$('sale-detail').textContent='請先於上方設定有效匯率';return;}const twd=n=>'NT$'+Math.round(n*rate).toLocaleString('zh-TW');$('sale-usd').textContent=twd(v.total);$('sale-detail').textContent='折後未稅 '+twd(v.net)+'｜稅額 '+twd(v.taxAmount)+'｜實際折扣 '+v.off.toFixed(1)+'% OFF';}
 $('bill-place').addEventListener('change',()=>{const r=saleRates[$('bill-place').value];$('tax').value=r===null?'':r;bill();});$('tax').addEventListener('input',()=>{$('bill-place').value='custom';});
 $('sale-place').addEventListener('change',()=>{const rate=saleRates[$('sale-place').value];$('sale-tax').value=rate===null?'':rate;refreshSale();});
 $('sale-tax').addEventListener('input',()=>{$('sale-place').value='custom';refreshSale();});
 ['sale-price','sale-first','sale-extra','fx-rate'].forEach(id=>$(id).addEventListener('input',refreshSale));$('fx-refresh').addEventListener('click',()=>{setTimeout(refreshSale,300);});
 refreshSale();
 for(const [where,en,zh,phrase,translation,url] of trip.foodGuide||[]){const item=node('article','visit-item');item.append(node('small','eyebrow',where),node('h3','food-title',en+'｜'+zh),node('p','',phrase),node('p','fine',translation));if(url)item.append(external('菜單／介紹 ↗',url,'story-link'));$('food-items').append(item);}
-// V1.5.3：美西專屬離線管理，不清除 localStorage 或其他網站的快取。
-const SITE_VERSION='V1.5.3';
-const SITE_CACHE='cr-usa-travel:offline:v153';
+// V1.5.4：美西專屬離線管理，不清除 localStorage 或其他網站的快取。
+const SITE_VERSION='V1.5.4';
+const SITE_CACHE='cr-usa-travel:offline:v154';
 const SITE_SCOPE=new URL('./',location.href).href;
 const SITE_FILES=['./','./index.html','./styles.css','./app.js','./itinerary.js','./manifest.webmanifest','./assets/app-icon.svg',...Object.values(trip.photos).map(p=>'./'+p.src)];
 let updateBusy=false;
