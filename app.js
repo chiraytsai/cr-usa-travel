@@ -5,7 +5,7 @@ function node(tag,cls,text){const n=document.createElement(tag);if(cls)n.classNa
 function external(label,url,cls='action'){const a=node('a',cls,label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;}
 function map(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+', USA');}
 function photo(id,priority=false){const p=trip.photos[id];const figure=node('figure','photo-tile');if(!p)return figure;if(p.generated)figure.classList.add('generated-photo');const img=node('img');img.alt=p.name;img.loading=priority?'eager':'lazy';img.decoding='async';if(priority)img.fetchPriority=id==='coast'?'high':'auto';if(p.width&&p.height){img.width=p.width;img.height=p.height;}img.addEventListener('error',()=>{img.hidden=true;});img.src=p.src;figure.append(img,node('figcaption','',p.name));return figure;}
-function showView(view,anchor){const ids=['home','itinerary','tools','shopping','info'];if(!ids.includes(view))return;$('site-update-open').hidden=view!=='home';$('masthead-tag').hidden=view==='home';ids.forEach(v=>{$('view-'+v).hidden=v!==view;const b=document.querySelector('[data-nav="'+v+'"]');if(v===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});window.scrollTo({top:0,behavior:'auto'});if(anchor){requestAnimationFrame(()=>$(anchor)?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));}}
+function showView(view,anchor){const ids=['home','itinerary','tools','shopping','info'];if(!ids.includes(view))return;$('site-update-open').hidden=view!=='home';$('masthead-tag').hidden=view==='home';ids.forEach(v=>{$('view-'+v).hidden=v!==view;const b=document.querySelector('[data-nav="'+v+'"]');if(v===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});if(view==='info')renderWeatherOverview();window.scrollTo({top:0,behavior:'auto'});if(anchor){requestAnimationFrame(()=>$(anchor)?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));}}
 document.querySelectorAll('[data-nav],[data-goto]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.nav||b.dataset.goto,b.dataset.anchor)));
 ['coast','canyon','bend'].forEach(k=>$('hero-photos').append(photo(k,true)));
 const sources=[...Object.values(trip.photos)];$('source-text').textContent=trip.source;$('lion-link').href=trip.sourceUrl;
@@ -36,39 +36,50 @@ function routeDiagram(day){
  root.append(node('p','fine',trip.routeNotes[day]||''));if(day>=2&&day<=8)root.append(node('p','fine','規劃估算，非 Google 即時或指定日期車程；不含用餐、景點停留、休息及未列接駁。以領隊安排為準。'));return root;
 }
 function localDay(date,zone){const parts=new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date);const val=k=>parts.find(x=>x.type===k)?.value;return val('year')+'-'+val('month')+'-'+val('day');}
-function weatherCache(key){try{return JSON.parse(localStorage.getItem('usa-weather-v15:'+key)||'null');}catch{return null;}}
-function weatherSave(key,value){try{localStorage.setItem('usa-weather-v15:'+key,JSON.stringify(value));}catch{}}
-async function weatherJson(url){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);try{const res=await fetch(url,{signal:controller.signal,headers:{Accept:'application/geo+json'}});if(!res.ok)throw Error('HTTP '+res.status);return await res.json();}finally{clearTimeout(timer);}}
-function nwsDateForecast(periods,date,zone){
- const chosen=periods.filter(p=>p.startTime&&localDay(new Date(p.startTime),zone)===date);
- const temp=arr=>arr.filter(p=>typeof p.temperature==='number').map(p=>p.temperatureUnit==='F'?(p.temperature-32)*5/9:p.temperature).filter(Number.isFinite);
- const days=chosen.filter(p=>p.isDaytime),high=temp(days),low=temp(chosen.filter(p=>!p.isDaytime)),rain=chosen.map(p=>p.probabilityOfPrecipitation?.value).filter(x=>typeof x==='number'&&Number.isFinite(x));
- if(!chosen.length)return null;return {high:high.length?Math.round(Math.max(...high)):null,low:low.length?Math.round(Math.min(...low)):null,rain:rain.length?Math.max(...rain):null,summary:(days[0]||chosen[0]).shortForecast||'未提供'};
-}
 function weatherLink(lat,lon,zone){return zone==='Asia/Taipei'?'https://www.cwa.gov.tw/V8/C/W/County/County.html?CID=68':'https://forecast.weather.gov/MapClick.php?lat='+lat+'&lon='+lon;}
-function renderWeatherOverview(){
- const root=$('weather-overview-list');root.replaceChildren();
- const daysByLocation=new Map();
- for(const day of trip.days){for(const key of trip.weatherDays[day.day]||[]){if(!daysByLocation.has(key))daysByLocation.set(key,[]);daysByLocation.get(key).push(day);}}
- for(const [key,days] of daysByLocation){const [name,lat,lon,zone]=trip.weatherLocations[key];const item=node('div','weather-overview-row'),desc=node('div','weather-overview-name');desc.append(node('strong','',name),node('small','',days.map(day=>'D'+day.day+' '+day.date.slice(5).replace('-','/')).join(' ・ ')));item.append(desc,external(zone==='Asia/Taipei'?'氣象署預報 ↗':'NWS 預報 ↗',weatherLink(lat,lon,zone),'action'));root.append(item);}
-}
+const WX_PREFIX='cr-usa-travel:weather:v161:';
+const WX_FIELDS=['weather_code','temperature_2m_max','temperature_2m_min','precipitation_probability_max','rain_sum','showers_sum','snowfall_sum'];
+const wxPending=new Map();
+function wxName(code){if(code===0)return '晴朗';if(code===1)return '大致晴朗';if(code===2)return '局部多雲';if(code===3)return '陰天';if([45,48].includes(code))return '霧／霧淞';if([51,53,55].includes(code))return '毛毛雨';if([56,57].includes(code))return '凍毛毛雨';if([61,63,65].includes(code))return '降雨';if([66,67].includes(code))return '凍雨';if([71,73,75,77].includes(code))return '降雪';if([80,81,82].includes(code))return '陣雨';if([85,86].includes(code))return '陣雪';if([95,96,99].includes(code))return '雷雨';return '未提供';}
+function wxCache(key){try{return JSON.parse(localStorage.getItem(WX_PREFIX+key)||'null');}catch{return null;}}
+function wxSave(key,value){try{localStorage.setItem(WX_PREFIX+key,JSON.stringify(value));}catch{}}
+function wxValue(v){return typeof v==='number'&&Number.isFinite(v)?v:null;}
+function wxDaily(data,date){const i=data?.daily?.time?.indexOf(date);if(!Number.isInteger(i)||i<0)return null;const d=data.daily;const rain=wxValue(d.rain_sum?.[i]),showers=wxValue(d.showers_sum?.[i]);return {code:wxValue(d.weather_code?.[i]),high:wxValue(d.temperature_2m_max?.[i]),low:wxValue(d.temperature_2m_min?.[i]),prob:wxValue(d.precipitation_probability_max?.[i]),rain:rain===null||showers===null?null:rain+showers,snow:wxValue(d.snowfall_sum?.[i])};}
+async function wxFetch(key){if(wxPending.has(key))return wxPending.get(key);const task=(async()=>{const [,lat,lon,zone]=trip.weatherLocations[key],params=new URLSearchParams({latitude:String(lat),longitude:String(lon),daily:WX_FIELDS.join(','),current:'temperature_2m,weather_code',timezone:zone,forecast_days:'16',temperature_unit:'celsius',precipitation_unit:'mm'});const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);try{const response=await fetch('https://api.open-meteo.com/v1/forecast?'+params,{signal:controller.signal});if(!response.ok)throw Error('HTTP '+response.status);const data=await response.json();if(!Array.isArray(data.daily?.time)||!Array.isArray(data.daily?.temperature_2m_max))throw Error('Invalid forecast');const entry={stamp:Date.now(),data};wxSave(key,entry);return entry;}finally{clearTimeout(timer);}})();wxPending.set(key,task);try{return await task;}finally{wxPending.delete(key);}}
+function wxUnit(v,u){return v===null?'—':Number(v.toFixed(1)).toString()+u;}
 
-function weatherCard(d){
- const root=node('article','card day-weather');root.id='day-weather';root.append(node('h2','','當日沿途天氣'),node('p','fine',d.date+'｜美國採 NWS 約七日預報（白天／夜間溫度）；日期超出範圍不顯示溫度。'));
- for(const key of trip.weatherDays[d.day]||[]){const [name,lat,lon,zone]=trip.weatherLocations[key],box=node('div','weather-location'),line=node('div','weather-result'),status=node('p','fine');box.append(node('strong','',name),line,status);
- const url=weatherLink(lat,lon,zone);
- box.append(external(zone==='Asia/Taipei'?'中央氣象署桃園市預報 ↗':'NWS 地點預報 ↗',url,'story-link'));root.append(box);
- if(zone==='Asia/Taipei'){status.textContent='台灣地點請查中央氣象署；未內建預報。';continue;}
- const delta=(Date.parse(d.date)-Date.parse(localDay(new Date(),zone)))/86400000,cacheKey=key+':'+d.date,cached=weatherCache(cacheKey);
- const paint=(value,stamp,old)=>{const show=v=>v===null?'—':v+'°C';line.textContent='白天 '+show(value.high)+'／夜間 '+show(value.low)+' · '+(value.rain===null?'降雨機率未提供':'降雨最高 '+value.rain+'%')+' · '+value.summary;status.textContent=(old?'上次保存（非即時）：':'取得時間：')+new Date(stamp).toLocaleString('zh-TW',{timeZone:zone})+'（當地）';};
- if(cached?.value&&cached.stamp)paint(cached.value,cached.stamp,true);
- if(delta<0||delta>6){if(!cached)status.textContent=delta<0?'已過旅遊日期，未保存當日預報。':'旅遊日期尚未進入預報範圍。';continue;}
- if(cached?.value&&Date.now()-cached.stamp<1800000){paint(cached.value,cached.stamp,!navigator.onLine);continue;}
- if(!navigator.onLine){if(!cached)status.textContent='離線，尚無此日預報。';continue;}
- if(!cached)status.textContent='正在取得當日預報…';
- (async()=>{try{const point=await weatherJson('https://api.weather.gov/points/'+lat+','+lon);const forecast=point.properties?.forecast;if(!forecast||!forecast.startsWith('https://api.weather.gov/'))throw Error('forecast URL');const result=await weatherJson(forecast);const value=nwsDateForecast(result.properties?.periods||[],d.date,zone);if(!value){if(!cached)status.textContent='NWS 尚無此日期預報。';return;}const stamp=Date.now();weatherSave(cacheKey,{value,stamp});paint(value,stamp,false);}catch{if(!cached)status.textContent='預報取得失敗，請使用官方連結。';}})();
+function forecastRow(key,date,showName=true){
+ const [name,lat,lon,zone]=trip.weatherLocations[key],row=node('div','wx-row'),heading=node('div','wx-title'),values=node('div','wx-values'),stamp=node('p','fine');
+ const zoneName=zone==='Asia/Taipei'?'台灣時間':zone==='America/Phoenix'?'亞利桑那州時間':'美西太平洋時間';
+ heading.append(node('strong','',showName?name:date.slice(5).replace('-','/')),external('天氣查詢 ↗',weatherLink(lat,lon,zone),'action'));row.append(heading,values,stamp);
+ const now=localDay(new Date(),zone),delta=(Date.parse(date)-Date.parse(now))/86400000,cached=wxCache(key);
+ function paint(entry,old){
+  const v=wxDaily(entry?.data,date);if(!v)return false;
+  values.replaceChildren(node('div','wx-temperature',wxUnit(v.low,'°C')+' ～ '+wxUnit(v.high,'°C')),node('div','wx-condition',wxName(v.code)),node('p','wx-precip','降水機率 '+wxUnit(v.prob,'%')+' ｜ 降雨 '+wxUnit(v.rain,' mm')+' ｜ 降雪 '+wxUnit(v.snow,' cm')));
+  const cur=entry.data.current;
+  if(date===now&&cur?.time?.slice(0,10)===now&&wxValue(cur.temperature_2m)!==null)values.append(node('p','wx-precip',(old?'上次取得氣溫 ':'目前模型氣溫 ')+wxUnit(cur.temperature_2m,'°C')+' · '+wxName(cur.weather_code)+'（'+cur.time.slice(11,16)+' 當地時間）'));
+  stamp.textContent=(old?'上次保存，非最新：':'更新時間：')+new Date(entry.stamp).toLocaleString('zh-TW',{timeZone:zone})+'（'+zoneName+'）';return true;
  }
- if(!trip.weatherDays[d.day].length)root.append(node('p','fine','此日為飛行途中，未安排地面城市預報。'));return root;
+ const found=cached&&Number.isFinite(cached.stamp)&&paint(cached,delta<0||!navigator.onLine||Date.now()-cached.stamp>=1800000);
+ if(delta<0||delta>15){if(!found)stamp.textContent=delta<0?'旅遊日期已過，無已保存預報。':'尚未進入 16 日預報範圍。';return row;}
+ if(!navigator.onLine){if(!found)stamp.textContent='離線，尚無此日期預報。';return row;}
+ if(found&&Date.now()-cached.stamp<1800000)return row;
+ if(!found)stamp.textContent='正在取得當日預報…';
+ wxFetch(key).then(entry=>{if(!paint(entry,false)){if(!found)stamp.textContent='暫無該日預報。';else stamp.textContent+='｜未取得新版';}}).catch(()=>{if(!found)stamp.textContent='預報取得失敗，可使用外部查詢。';else stamp.textContent+='｜更新失敗';});return row;
+}
+function renderWeatherOverview(){
+ const root=$('weather-overview-list');root.replaceChildren();const groups=new Map();
+ for(const day of trip.days)for(const key of trip.weatherDays[day.day]||[]){if(!groups.has(key))groups.set(key,[]);groups.get(key).push(day);}
+ for(const [key,days] of groups){const block=node('details','wx-overview');block.append(node('summary','',trip.weatherLocations[key][0]+' · '+days.map(d=>'D'+d.day).join('／')));for(const d of days)block.append(forecastRow(key,d.date,false));root.append(block);}
+}
+function weatherCard(d){
+ const root=node('article','card day-weather');root.id='day-weather';root.append(node('small','eyebrow','DAILY WEATHER'),node('h2','','當日沿途天氣'),node('p','fine',d.date+'｜各地當地日期'));
+ const keys=trip.weatherDays[d.day]||[];
+ for(const key of keys)root.append(forecastRow(key,d.date));
+ if(!keys.length)root.append(node('p','fine','此日為飛行途中，未安排地面城市預報。'));
+ if(keys.some(k=>trip.weatherLocations[k][3]!=='Asia/Taipei'))root.append(external('美國國家氣象局預報與警報 ↗','https://www.weather.gov/','action wx-official'));
+ if(keys.some(k=>trip.weatherLocations[k][3]==='Asia/Taipei'))root.append(external('中央氣象署桃園市預報 ↗',weatherLink(0,0,'Asia/Taipei'),'action wx-official'));
+ return root;
 }
 
 function renderDay(){const d=trip.days[activeDay];const tabBox=$('day-tabs');tabBox.replaceChildren();trip.days.forEach((day,i)=>{const b=node('button','day-tab'+(activeDay===i?' active':''),'DAY '+day.day);b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',String(activeDay===i));b.append(node('small','',day.date.slice(5).replace('-','/')));b.addEventListener('click',()=>{activeDay=i;renderDay();});tabBox.append(b);});
@@ -76,7 +87,7 @@ const selected=tabBox.children[activeDay];if(selected){tabBox.scrollLeft=selecte
 const overview=$('day-overview');overview.replaceChildren();const banner=node('div','day-banner');if(d.image)banner.append(photo(d.image));const bc=node('div','banner-copy');bc.append(node('small','eyebrow','DAY '+d.day+' · '+d.date),node('h2','',d.title),node('p','',d.region+'｜'+(d.zone==='Asia/Taipei'?'台灣時間參考':d.day===5||d.day===6?'跨時區：以領隊通知為準':'太平洋時間')));banner.append(bc);overview.append(weatherCard(d),banner);const detail=node('article','card');detail.append(node('h2','','當日路線'),routeDiagram(d.day));const meals=node('div','meal-grid');['早餐','午餐','晚餐'].forEach((label,i)=>{const div=node('div');div.append(node('small','',label),node('strong','',d.meals[i]));meals.append(div);});detail.append(meals);const hotel=node('div','hotel');hotel.append(node('small','','住宿・候選名單'),node('span','',d.hotel));detail.append(hotel);if(d.note)detail.append(node('p','notice',d.note));overview.append(detail);
 const list=$('stop-list');list.replaceChildren();d.stops.forEach(id=>{const s=trip.stops[id];const card=node('article','card stop-card');if(s[6])card.append(photo(s[6]));const c=node('div','stop-content');c.append(node('span','tag'+(s[2].includes('未載明')?' pending':''),s[2]),node('h3','',s[0]),node('p','stop-en',s[1]),node('p','',s[3]));const story=node('details','story');story.append(node('summary','','景點故事・歷史文化（展開閱讀）'),node('p','',s[4]),external(s[0]+'・官方／背景資料 ↗',s[5],'story-link'));c.append(story);if(trip.deepHistory?.[id]){const deep=node('details','story');deep.append(node('summary','','延伸歷史・科學時間軸'));for(const [title,body,url] of trip.deepHistory[id]){const item=node('div','visit-item');item.append(node('strong','',title),node('p','',body),external('資料來源 ↗',url,'story-link'));deep.append(item);}c.append(deep);}const tips=trip.highlights?.[id];if(tips){const guide=node('div','visit-guide');if(tips.photo){const p=node('div','visit-item');p.append(node('strong','','必拍點'),node('p','',tips.photo));guide.append(p);}if(tips.brands){const p=node('div','visit-item');p.append(node('strong','','推薦品牌・購物重點'),node('p','',tips.brands));guide.append(p);}if(tips.food){const p=node('div','visit-item');p.append(node('strong','','甜點／飲料／小吃'),node('p','',tips.food));guide.append(p);}if(tips.source)guide.append(external((tips.sourceLabel||'景點官方資訊')+' ↗',tips.source,'story-link'));if(tips.foodSource)guide.append(external((tips.foodLabel||'餐飲官方資訊')+' ↗',tips.foodSource,'story-link'));c.append(guide);}if(id==='universal'&&trip.universalGuide){const rides=node('details','story');rides.append(node('summary','','環球影城人氣設施・展開攻略'));trip.universalGuide.forEach(([title,desc])=>{const item=node('div','visit-item');item.append(node('strong','',title),node('p','',desc));rides.append(item);});rides.append(node('p','fine','團體預計 11:00–17:00，依當天營業及排隊狀況、個人狀況選擇；不保證能完成全部設施。'),external('環球影城官方網站 ↗','https://www.universalstudioshollywood.com/web/en/us','story-link'),external('園方安全與無障礙指南 ↗','https://www.universalstudioshollywood.com/contentdata/ush/en/us/files/documents/universal_riders_guide.pdf','story-link'));c.append(rides);}c.append(external('Google Maps 地點 ↗',map(s[1])));card.append(c);list.append(card);});if(!d.stops.length)list.append(node('p','notice','此日為飛行／返抵台灣，未列額外景點。'));}
 function renderShopping(){const root=$('shopping-list');root.replaceChildren();for(const s of trip.shopping||[]){const item=node('article','shopping-item');item.append(node('small','eyebrow',s.day),node('h3','',s.name),node('span','tag'+(s.included?'':' pending'),(s.included?'原訂行程｜':'額外參考｜')+s.kind),node('p','fine',s.address));const dist=node('div','shopping-distance');dist.append(node('strong','',s.distance),node('span','','起點：'+s.originLabel));item.append(dist,node('p','',s.desc));const links=node('div','shop-links');const route='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(s.origin)+'&destination='+encodeURIComponent(s.address)+'&travelmode='+encodeURIComponent(s.mode);links.append(external('Google Maps 路線 ↗',s.originLabel.includes('當日安排的 Outlet')?map(s.address):route),external('官方網站 ↗',s.official));if(s.brandSource)links.append(external('品牌名錄 ↗',s.brandSource,'story-link'));if(s.distanceSource)links.append(external('距離參考來源 ↗',s.distanceSource,'story-link'));item.append(links);root.append(item);}}
-updateHome();renderDay();renderShopping();renderWeatherOverview();
+updateHome();renderDay();renderShopping();
 // 匯率僅使用公開參考值，手動輸入可在離線時使用。
 const STORE='usa-travel-v1';const defaultChecks=[
 ['證件與入境','確認護照有效期限及入境文件'],['證件與入境','確認適用 ESTA 或簽證與核准狀態'],['證件與入境','備妥機票、旅遊保險與行前說明會資料'],['行李與衣物','確認航空公司實際行李額度'],['行李與衣物','準備保暖外套、防滑鞋、帽子及手套'],['行李與衣物','準備洋蔥式穿搭、常用個人用品'],['電子設備','確認手機漫遊／SIM 相容性'],['電子設備','準備充電線、美規插座及相容電壓充電器'],['電子設備','確認行動電源航空攜帶規定'],['出發前','確認集合時間、地點、領隊聯絡方式'],['出發前','確認飯店地址與緊急聯絡資訊'],['出發前','備妥少量美元及付款卡片'],['出發前','查看峽谷及國家公園冬季天候與官方公告']];
@@ -104,7 +115,7 @@ const phrases=[
 let currentPhrase='';
 phrases.forEach(([g,en,zh],i)=>{if(i===0||phrases[i-1][0]!==g)$('phrases').append(node('h3','phrase-group',g));const b=node('button','phrase-btn');b.type='button';b.append(node('strong','',en),node('small','',zh));b.addEventListener('click',()=>{currentPhrase=en;$('phrase-en').textContent=en;$('phrase-zh').textContent=zh;$('copy-status').textContent='';$('phrase-dialog').showModal();});$('phrases').append(b);});
 $('phrase-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(currentPhrase);$('copy-status').textContent='已複製英文';}catch{$('copy-status').textContent='請長按英文句子手動複製';}});$('phrase-dialog').addEventListener('click',e=>{if(e.target===$('phrase-dialog'))$('phrase-dialog').close();});
-// V1.6：取消清單介面；保留既有 STORE、readStore、save 及 checks 資料，不刪除本機紀錄。
+// V1.6.1：取消清單介面；保留既有 STORE、readStore、save 及 checks 資料，不刪除本機紀錄。
 
 const saleRates={"barstow":8.75,"vegas":8.375,"sf":8.625,"carmel":9.25,"la":10.25,"commerce":11.25,"custom":null};
 function saleCalc(price,first,extra,tax,rate){
@@ -120,9 +131,9 @@ $('sale-tax').addEventListener('input',()=>{$('sale-place').value='custom';refre
 ['sale-price','sale-first','sale-extra','fx-rate'].forEach(id=>$(id).addEventListener('input',refreshSale));$('fx-refresh').addEventListener('click',()=>{setTimeout(refreshSale,300);});
 refreshSale();
 for(const [where,en,zh,phrase,translation,url] of trip.foodGuide||[]){const item=node('article','visit-item');item.append(node('small','eyebrow',where),node('h3','food-title',en+'｜'+zh),node('p','',phrase),node('p','fine',translation));if(url)item.append(external('菜單／介紹 ↗',url,'story-link'));$('food-items').append(item);}
-// V1.6：美西專屬離線管理，不清除 localStorage 或其他網站的快取。
-const SITE_VERSION='V1.6';
-const SITE_CACHE='cr-usa-travel:offline:v160';
+// V1.6.1：美西專屬離線管理，不清除 localStorage 或其他網站的快取。
+const SITE_VERSION='V1.6.1';
+const SITE_CACHE='cr-usa-travel:offline:v161';
 const SITE_SCOPE=new URL('./',location.href).href;
 const SITE_FILES=['./','./index.html','./styles.css','./app.js','./itinerary.js','./manifest.webmanifest','./assets/app-icon.svg',...Object.values(trip.photos).map(p=>'./'+p.src)];
 let updateBusy=false;
