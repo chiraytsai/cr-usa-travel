@@ -1,14 +1,18 @@
 """一次性匯入實景圖片。網站訪客不需連線到圖片來源。
 用法：python -m pip install Pillow
       python scripts/import_photos.py
+離線匯入：python scripts/import_photos.py --from-dir <原圖資料夾>
 所有來源圖片先完整下載、驗證、壓縮，再寫入本機資料夾。
 新增候選照片不自動發布，避免未經人工檢視的人物或景點誤認。
 """
+import argparse
 import hashlib
 import io
 import json
+import time
 from pathlib import Path
 from urllib.request import Request, urlopen
+from urllib.error import HTTPError
 from urllib.parse import quote
 from PIL import Image, ImageOps
 
@@ -23,13 +27,25 @@ def fetch_image(filename):
     md5 = hashlib.md5(name.encode('utf-8')).hexdigest()
     url = 'https://upload.wikimedia.org/wikipedia/commons/' + md5[0] + '/' + md5[:2] + '/' + quote(name, safe='')
     req = Request(url, headers={'User-Agent': AGENT, 'Accept': 'image/*'})
-    with urlopen(req, timeout=45) as response:
-        if not response.headers.get_content_type().startswith('image/'):
-            raise ValueError('非圖片回應：' + filename)
-        data = response.read(LIMIT + 1)
-        if len(data) > LIMIT:
-            raise ValueError('原圖過大：' + filename)
-    return data
+    for attempt in range(2):
+        try:
+            with urlopen(req, timeout=45) as response:
+                if not response.headers.get_content_type().startswith('image/'):
+                    raise ValueError('非圖片回應：' + filename)
+                data = response.read(LIMIT + 1)
+                if len(data) > LIMIT:
+                    raise ValueError('原圖過大：' + filename)
+            return data
+        except HTTPError as exc:
+            if exc.code != 429:
+                raise
+            # 尊重來源的頻率限制；沒有明確的短暫等待時間時停止本次網路匯入。
+            wait = exc.headers.get('Retry-After', '')
+            if attempt == 0 and wait.isdigit() and 0 < int(wait) <= 60:
+                time.sleep(int(wait))
+                continue
+            raise RuntimeError('來源限制下載（HTTP 429），停止網路匯入；可改用已下載的原圖資料夾。') from exc
+    raise RuntimeError('下載失敗')
 
 def optimize(raw, flip=False):
     with Image.open(io.BytesIO(raw)) as source:
@@ -56,15 +72,28 @@ def optimize(raw, flip=False):
     return data, im.size
 
 def main():
+    parser = argparse.ArgumentParser(description='匯入 WebP 旅遊照片')
+    parser.add_argument('--from-dir', type=Path, help='離線使用已下載且檔名符合清單的原圖資料夾')
+    args = parser.parse_args()
     staged = []
     errors = []
     for item in MANIFEST:
         try:
-            data, size = optimize(fetch_image(item['file']), item.get('flip', False))
+            if args.from_dir:
+                raw_path = args.from_dir / item['file']
+                if raw_path.stat().st_size > LIMIT:
+                    raise ValueError('原圖過大')
+                raw = raw_path.read_bytes()
+            else:
+                raw = fetch_image(item['file'])
+                time.sleep(2)
+            data, size = optimize(raw, item.get('flip', False))
             staged.append((item, data, size))
         except Exception as exc:
             errors.append((item, str(exc)))
             print('FAILED:', item['key'], exc)
+            if 'HTTP 429' in str(exc) and not args.from_dir:
+                raise SystemExit('來源限制下載，已中止；沒有切換網站。') from exc
     if any(item['activate'] for item, _ in errors):
         raise SystemExit('原有照片匯入失敗，網站不切換；請先確認網路與原始檔名。')
     TARGET.mkdir(parents=True, exist_ok=True)
