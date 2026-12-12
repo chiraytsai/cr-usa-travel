@@ -1,6 +1,6 @@
-/* 美西旅遊 V1.5.4：範圍限定 cr-usa-travel，僅處理同源站內資產。 */
-const VERSION='V1.5.4';
-const CACHE='cr-usa-travel:offline:v154';
+/* 美西旅遊 V1.6：範圍限定 cr-usa-travel，僅處理同源站內資產。 */
+const VERSION='V1.6';
+const CACHE='cr-usa-travel:offline:v160';
 const ASSETS=["./","./index.html","./styles.css","./app.js","./itinerary.js","./manifest.webmanifest","./assets/app-icon.svg","./assets/images/coast.webp","./assets/images/canyon.webp","./assets/images/bend.webp","./assets/images/mojave.webp","./assets/images/hollywood.webp","./assets/images/palace.webp","./assets/images/cypress-ai.webp","./assets/images/canyon-x-ai.webp","./assets/images/studio-ai.webp"];
 const SCOPE=self.registration.scope;
 const urls=new Set(ASSETS.map(p=>new URL(p,SCOPE).href));
