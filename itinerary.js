@@ -480,7 +480,7 @@ window.TRIP = {
     },
     "universal": {
       "photo": "環球地球標誌、霍格華茲城堡、SUPER NINTENDO WORLD 園區造景。",
-      "food": "Toadstool Cafe 主題餐點、園內奶油啤酒（無酒精品項須確認）、爆米花與甜點；依當日供應及排隊時間選擇。",
+      "food": "Toadstool Cafe 主題餐點、園內無酒精主題飲品、爆米花與甜點；依當日供應及排隊時間選擇。",
       "source": "https://www.universalstudioshollywood.com/web/en/us"
     }
   },
