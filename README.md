@@ -54,3 +54,7 @@ D3 增加代表圖，D3/D4/D6/D8 增加相應景點卡片圖片；D4/D6/D8 保�
 ## V1.4 旅途工具與離線支援
 
 新增城市銷售稅預設、依序折扣計算、含稅美元與台幣換算；加州稅率依 2026-10-01 CDTFA 公告，內華達 Clark County 8.375%，2026-12-12 查核。2027-02 出發前須再確認。亞利桑那州使用手動輸入與官方 TPT 查詢，不假設總稅率。新增十天非比例 SVG 路線圖、七項美食／點餐英文文字指南、八個景點延伸故事及來源。加入 noindex（非存取控制）。PWA 使用同源版本化 Service Worker 快取完整網站資產，外部服務不快取；首次必須連網完成。之後更新網站須同時遞增 sw.js 與 app.js 的快取版本，確保舊版可正常更新。未加入美食照片或 PNG App icon；實機離線與安裝測試仍待確認。
+
+## V1.5 旅途操作最佳化
+
+每日行程上方新增沿途天氣：美國使用 NWS 七日預報，僅顯示旅遊日對應資料（白天／夜間溫度）；離線保留該日期上次成功取得資料及時間。桃園使用中央氣象署外連。當日路線改為緊湊清單，各段列出距離、移動方式、預估時間，完整路段加總，移除重複拉車卡與逐段地圖連結。Google 路線查詢服務本次不可用，因此車程為規劃估算，非 Google 指定日期預測；D3/D6 旅行社里程與道路代表點估算差異已說明。參考來源：NPS https://www.nps.gov/grca/planyourvisit/directions_s_rim.htm 、https://home.nps.gov/glca/planyourvisit/directions.htm 、Rome2Rio https://www.rome2rio.com/s/San-Francisco/Pebble-Beach 、https://www.rome2rio.com/s/Carmel-CA-USA/Fresno 、https://www.rome2rio.com/s/Universal-Studios-Hollywood/Los-Angeles-Airport-LAX 、Canyon X https://www.antelopecanyon-x.com/faq/ 。合併稅額、小費與美元台幣換算，Outlet 與時間緊接其後。修正與分類部分攻略來源，無法確認的 Cioppino 深層連結移除。資訊頁離線手冊置底，首頁增加快取狀態，PWA v15 並保留本地清單及匯率。天氣 API 實際瀏覽器連線與手機離線使用須實機確認。

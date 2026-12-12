@@ -1,4 +1,3 @@
-/* 行程與延伸資料 */
 window.TRIP = {
   "days": [
     {
@@ -232,7 +231,7 @@ window.TRIP = {
       "下車參觀",
       "海港街區與海鮮文化。",
       "舊金山漁業與義大利移民社群密切相關。早期碼頭以漁獲、運輸及交易為主，後來逐漸轉型為觀光區。海鮮料理和港口建築呈現移民、地方產業與城市觀光之間的關係。",
-      "https://www.sftravel.com/neighborhoods/fishermans-wharf"
+      "https://www.fishermanswharfsf.com/"
     ],
     "ferry": [
       "索薩利托遊船",
@@ -240,7 +239,7 @@ window.TRIP = {
       "特別安排",
       "從水面欣賞海灣及金門大橋，是否登岸未確認。",
       "海灣渡輪在跨灣大橋興建以前是重要公共交通。由海面看舊金山，可以理解金門海峽為何長期具有航運價值。索薩利托位於馬林郡沿岸，港灣與山坡聚落形成不同於舊金山市中心的景觀。",
-      "https://www.sftravel.com/"
+      "https://www.fishermanswharfsf.com/"
     ],
     "lombard": [
       "九曲花街",
@@ -273,7 +272,7 @@ window.TRIP = {
       "入內參觀",
       "停留約 1.5 小時。",
       "巴斯托位在莫哈維沙漠的重要交通走廊，西部鐵路與公路發展帶動了沿線城鎮。今日的購物中心與餐飲服務延續公路旅行所形成的商業需求。沿途亦可觀察加州中央谷地轉變為乾燥內陸地貌的過程。",
-      "https://www.barstowca.org/"
+      "https://www.theoutletsatbarstow.com/"
     ],
     "magic": [
       "七彩巨石",
@@ -299,7 +298,7 @@ window.TRIP = {
       "安排參觀",
       "旅行社安排 Canyon X，而非保證上、下羚羊峽谷。",
       "狹縫峽谷由水流長期侵蝕砂岩形成，洪水與泥沙是雕刻岩壁的重要力量。岩石的色彩與曲面受礦物、風化、光線角度影響。這裡位於納瓦荷族土地，原住民族的治理、文化及導覽規範是認識景點的重要一環。不是所有時段都有光束，且行程順序可能因預約而改變。依旅行社資料，禁止攜帶包包、自拍桿、腳架、嬰兒車、無人機及寵物；遵守現場規則。",
-      "https://discovernavajo.com/",
+      "https://www.antelopecanyon-x.com/",
       "canyonXAi"
     ],
     "horseshoe": [
@@ -325,7 +324,7 @@ window.TRIP = {
       "入內參觀",
       "停留約 2～3 小時。",
       "拉斯維加斯位在乾燥內陸，二十世紀鐵路、交通與城市建設促進發展。大型商業設施反映現代旅遊及服務產業的集中。本站不提供消費紀錄、購物追蹤或博弈資訊。",
-      "https://www.lasvegasnevada.gov/"
+      "https://www.premiumoutlets.com/brands/center/las-vegas-north"
     ],
     "walk": [
       "好萊塢星光大道",
@@ -493,7 +492,10 @@ window.TRIP = {
     "wharf": {
       "photo": "漁人碼頭招牌、海港與船隻；若有餘裕再前往 Pier 39。",
       "food": "Ghirardelli 巧克力、熱巧克力與聖代；可參考漁人碼頭附近的酸麵包或蛤蜊濃湯。Ghirardelli Square 須有自由活動時間才前往。",
-      "source": "https://www.ghirardelli.com/storelocations-sanfranciscosquare"
+      "source": "https://www.fishermanswharfsf.com/",
+      "sourceLabel": "漁人碼頭官方旅遊介紹",
+      "foodSource": "https://www.ghirardelli.com/stores/sf-original",
+      "foodLabel": "Ghirardelli 官方店鋪"
     },
     "ferry": {
       "photo": "遊船甲板允許區域內拍攝金門大橋、海岸與舊金山市景。"
@@ -507,13 +509,16 @@ window.TRIP = {
     "carmel": {
       "photo": "Ocean Avenue 街景、特色小屋及花園。",
       "food": "可在市中心找在地咖啡、巧克力與烘焙點心，依實際自由時間選擇。",
-      "source": "https://carmelplaza.com/"
+      "source": "https://carmelplaza.com/",
+      "sourceLabel": "Carmel Plaza 商場"
     },
     "barstow": {
       "brands": "Nike、Levi’s、Coach、adidas、Columbia、Polo Ralph Lauren、Kate Spade。建議優先確認鞋款、牛仔褲、外套與包款；停留約 1.5 小時。",
       "food": "當日已安排 In-N-Out 漢堡餐；奶昔、薯條或 Double-Double 可依實際團餐內容及個人喜好詢問。",
-      "source": "https://www.craigrealtygroup.com/outlet-center/barstow-1027",
-      "foodSource": "https://www.in-n-out.com/menu"
+      "source": "https://www.theoutletsatbarstow.com/",
+      "foodSource": "https://www.in-n-out.com/menu/",
+      "sourceLabel": "巴斯托 Outlet 官方網站",
+      "foodLabel": "In-N-Out 官方菜單"
     },
     "magic": {
       "photo": "彩色巨石與遠方沙漠山脈，使用指定觀賞區，不攀爬藝術品。"
@@ -521,7 +526,8 @@ window.TRIP = {
     "grand": {
       "photo": "安全觀景區內拍攝峽谷層次、遠景及家人合照；不跨越護欄。",
       "food": "可留意園區遊客中心或餐飲據點的熱飲、點心，開放狀況以園方公告為準。",
-      "source": "https://www.nps.gov/grca/planyourvisit/index.htm"
+      "source": "https://www.nps.gov/grca/planyourvisit/index.htm",
+      "sourceLabel": "大峽谷 NPS 官方旅遊資訊"
     },
     "canyonx": {
       "photo": "在導覽允許區域拍攝砂岩紋理及自然光影；不保證光束，不使用違規腳架。"
@@ -535,7 +541,8 @@ window.TRIP = {
     "north": {
       "brands": "Nike、adidas、Coach、Levi’s、Michael Kors、Kate Spade、Tory Burch、lululemon。依官方品牌名錄作為出發前比較，不保證價格與庫存；停留約 2–3 小時。",
       "food": "購物中心有餐飲選項，可依當天店家營業情況選擇飲料、點心及午餐。",
-      "source": "https://www.premiumoutlets.com/brands/center/las-vegas-north"
+      "source": "https://www.premiumoutlets.com/brands/center/las-vegas-north",
+      "sourceLabel": "North Premium Outlets 官方品牌名錄"
     },
     "walk": {
       "photo": "喜歡的電影人星形標記及好萊塢街景，留意行人動線。"
@@ -549,7 +556,8 @@ window.TRIP = {
     "universal": {
       "photo": "環球地球標誌、霍格華茲城堡、SUPER NINTENDO WORLD 園區造景。",
       "food": "Toadstool Cafe 主題餐點、園內無酒精主題飲品、爆米花與甜點；依當日供應及排隊時間選擇。",
-      "source": "https://www.universalstudioshollywood.com/web/en/us"
+      "source": "https://www.universalstudioshollywood.com/web/en/us",
+      "sourceLabel": "環球影城官方網站"
     }
   },
   "universalGuide": [
@@ -652,7 +660,7 @@ window.TRIP = {
       "distance": "相鄰，約 0–0.5 km（步行估算）",
       "mode": "walking",
       "desc": "電影周邊、服飾、餐飲；不用購買 CityWalk 入場券，仍須留意集合時間。",
-      "official": "https://www.universalstudioshollywood.com/web/en/us/things-to-do/lands/citywalk"
+      "official": "https://www.universalstudioshollywood.com/web/en/us"
     },
     {
       "day": "D8｜洛杉磯",
@@ -684,19 +692,19 @@ window.TRIP = {
   "routeSteps": {
     "1": [
       "桃園機場",
-      "跨太平洋航班",
       "舊金山機場"
     ],
     "2": [
       "藝術宮",
-      "金門大橋",
+      "金門大橋（南端參考）",
       "漁人碼頭",
       "索薩利托遊船",
       "九曲花街"
     ],
     "3": [
       "舊金山",
-      "17 哩海岸／卡梅爾",
+      "17 哩海岸（孤柏參考）",
+      "卡梅爾",
       "佛雷斯諾"
     ],
     "4": [
@@ -712,8 +720,8 @@ window.TRIP = {
     ],
     "6": [
       "佩姬鎮",
-      "X 羚羊峽谷",
-      "馬蹄灣",
+      "X 羚羊峽谷（報到點）",
+      "馬蹄灣（停車區）",
       "格蘭威爾水壩",
       "拉斯維加斯"
     ],
@@ -722,43 +730,217 @@ window.TRIP = {
       "洛杉磯"
     ],
     "8": [
-      "星光大道",
+      "星光大道（戲院附近）",
       "中國戲院／杜比劇院",
       "環球影城",
       "洛杉磯機場"
     ],
     "9": [
       "洛杉磯起飛（前晚）",
-      "跨國際換日線",
-      "飛行途中"
+      "跨國際換日線・飛行途中"
     ],
     "10": [
       "桃園機場抵達"
     ]
   },
   "routeLegs": {
+    "1": [
+      [
+        "里程未列",
+        "11 小時（參考航班）",
+        "飛行"
+      ]
+    ],
+    "2": [
+      [
+        "約 3–4 km",
+        "10–20 分鐘",
+        "市區車程",
+        10,
+        20
+      ],
+      [
+        "約 6–8 km",
+        "15–30 分鐘",
+        "市區車程",
+        15,
+        30
+      ],
+      [
+        "登船點及航程待確認",
+        "船程待通知",
+        "遊船"
+      ],
+      [
+        "若返回漁人碼頭，約 1–2 km",
+        "步行約 15–30 分鐘",
+        "接駁另計"
+      ]
+    ],
     "3": [
-      "145 km",
-      "260 km"
+      [
+        "約 190 km",
+        "2 小時 20 分～3 小時",
+        "車程",
+        140,
+        180,
+        190,
+        190
+      ],
+      [
+        "約 5–10 km",
+        "10–25 分鐘",
+        "園區道路",
+        10,
+        25,
+        5,
+        10
+      ],
+      [
+        "約 260 km",
+        "3～4 小時",
+        "車程",
+        180,
+        240,
+        260,
+        260
+      ]
     ],
     "4": [
-      "380 km",
-      "",
-      ""
+      [
+        "約 380 km",
+        "4 小時 30 分～5 小時 50 分",
+        "車程",
+        270,
+        350,
+        380,
+        380
+      ],
+      [
+        "約 220–240 km",
+        "2 小時 40 分～3 小時 40 分",
+        "車程",
+        160,
+        220,
+        220,
+        240
+      ],
+      [
+        "約 30–40 km",
+        "30–60 分鐘",
+        "車程",
+        30,
+        60,
+        30,
+        40
+      ]
     ],
     "5": [
-      "450 km",
-      "213 km"
+      [
+        "約 450 km",
+        "5 小時 20 分～6 小時 50 分",
+        "車程",
+        320,
+        410,
+        450,
+        450
+      ],
+      [
+        "約 213 km",
+        "2 小時 40 分～3 小時 30 分",
+        "車程",
+        160,
+        210,
+        213,
+        213
+      ]
     ],
     "6": [
-      "7 km",
-      "",
-      "",
-      "440 km（長途段參考）"
+      [
+        "約 19 km",
+        "20–30 分鐘",
+        "車程",
+        20,
+        30,
+        19,
+        19
+      ],
+      [
+        "約 20–30 km",
+        "25–40 分鐘",
+        "車程",
+        25,
+        40,
+        20,
+        30
+      ],
+      [
+        "約 10–13 km",
+        "15–25 分鐘",
+        "車程",
+        15,
+        25,
+        10,
+        13
+      ],
+      [
+        "約 440 km",
+        "5 小時 15 分～6 小時 45 分",
+        "車程",
+        315,
+        405,
+        440,
+        440
+      ]
     ],
     "7": [
-      "435 km"
-    ]
+      [
+        "約 435 km",
+        "5～7 小時",
+        "車程",
+        300,
+        420,
+        435,
+        435
+      ]
+    ],
+    "8": [
+      [
+        "約 0–0.3 km",
+        "步行 0–5 分鐘",
+        "同一街區",
+        0,
+        5,
+        0,
+        0.3
+      ],
+      [
+        "約 5–7 km",
+        "15–35 分鐘",
+        "市區車程",
+        15,
+        35,
+        5,
+        7
+      ],
+      [
+        "約 26 km",
+        "30～90 分鐘",
+        "市區車程",
+        30,
+        90,
+        26,
+        26
+      ]
+    ],
+    "9": [
+      [
+        "里程未列",
+        "全程 14 小時 40 分（含前晚及抵達日）",
+        "飛行"
+      ]
+    ],
+    "10": []
   },
   "foodGuide": [
     [
@@ -775,7 +957,7 @@ window.TRIP = {
       "舊金山風味海鮮燉湯",
       "What's in the cioppino?",
       "這道海鮮燉湯有哪些食材？",
-      "https://www.sftravel.com/article/your-guide-to-cioppino-san-franciscos-beloved-bowl-bay"
+      ""
     ],
     [
       "D2｜舊金山",
@@ -783,7 +965,7 @@ window.TRIP = {
       "熱巧克力醬聖代",
       "Could I get a hot fudge sundae, please?",
       "請給我一份熱巧克力醬聖代。",
-      "https://www.ghirardelli.com/storelocations-sanfranciscosquare"
+      "https://www.ghirardelli.com/stores/sf-original"
     ],
     [
       "D4｜巴斯托",
@@ -894,6 +1076,126 @@ window.TRIP = {
         "好萊塢星光大道是娛樂產業的公共紀念空間；電影院、片廠及頒獎典禮反映製作、放映、宣傳與觀眾文化的不同環節。",
         "https://walkoffame.com/"
       ]
+    ]
+  },
+  "routeNotes": {
+    "1": "依旅行社參考航班。",
+    "2": "以市區代表點粗估。遊船碼頭、航程及是否登岸未確認，不加總。",
+    "3": "旅行社列 145＋260 km；市區至 Pebble Beach 道路參考約 190 km，故分段以代表點估算，不保證實際路線。",
+    "4": "佛雷斯諾至巴斯托採旅行社 380 km，其餘為區域道路粗估。",
+    "5": "旅行社列 450＋213 km；NPS 拉斯維加斯至南緣約 447 km。冬季天候可能增加耗時。",
+    "6": "旅行社列佩姬至峽谷 7 km；Canyon X 報到點位於 AZ-98 Milepost 308，與市中心距離約 19 km，故採報到點估算。峽谷內接駁、導覽及馬蹄灣步行另計。",
+    "7": "旅行社列 435 km；洛杉磯實際目的地未定。",
+    "8": "兩戲院在相鄰街區；環球影城至 LAX 道路約 26 km，晚間車流可能增加耗時。",
+    "9": "回程參考航班 2/11 22:40 至 2/13 05:20，非單日耗時。",
+    "10": "抵達桃園，未列後續接駁。"
+  },
+  "weatherLocations": {
+    "sf": [
+      "舊金山",
+      37.7749,
+      -122.4194,
+      "America/Los_Angeles"
+    ],
+    "sfo": [
+      "舊金山機場",
+      37.6213,
+      -122.379,
+      "America/Los_Angeles"
+    ],
+    "carmel": [
+      "17 哩海岸／卡梅爾",
+      36.5552,
+      -121.9233,
+      "America/Los_Angeles"
+    ],
+    "fresno": [
+      "佛雷斯諾",
+      36.7378,
+      -119.7871,
+      "America/Los_Angeles"
+    ],
+    "barstow": [
+      "巴斯托",
+      34.8958,
+      -117.0173,
+      "America/Los_Angeles"
+    ],
+    "vegas": [
+      "拉斯維加斯",
+      36.1699,
+      -115.1398,
+      "America/Los_Angeles"
+    ],
+    "grand": [
+      "大峽谷南緣",
+      36.059,
+      -112.109,
+      "America/Phoenix"
+    ],
+    "page": [
+      "佩姬鎮／羚羊峽谷",
+      36.9147,
+      -111.4558,
+      "America/Phoenix"
+    ],
+    "la": [
+      "洛杉磯／好萊塢",
+      34.1016,
+      -118.3267,
+      "America/Los_Angeles"
+    ],
+    "lax": [
+      "洛杉磯機場",
+      33.9416,
+      -118.4085,
+      "America/Los_Angeles"
+    ],
+    "taoyuan": [
+      "桃園機場",
+      25.0777,
+      121.2328,
+      "Asia/Taipei"
+    ]
+  },
+  "weatherDays": {
+    "1": [
+      "taoyuan",
+      "sfo"
+    ],
+    "2": [
+      "sf"
+    ],
+    "3": [
+      "sf",
+      "carmel",
+      "fresno"
+    ],
+    "4": [
+      "fresno",
+      "barstow",
+      "vegas"
+    ],
+    "5": [
+      "vegas",
+      "grand",
+      "page"
+    ],
+    "6": [
+      "page",
+      "vegas"
+    ],
+    "7": [
+      "vegas",
+      "la"
+    ],
+    "8": [
+      "la",
+      "lax"
+    ],
+    "9": [],
+    "10": [
+      "taoyuan"
     ]
   }
 };
