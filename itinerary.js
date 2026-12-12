@@ -61,7 +61,7 @@ window.TRIP = {
         "carmel"
       ],
       "note": "若 17 哩海岸封閉或禁止通行，改為蒙特雷罐頭城。",
-      "image": ""
+      "image": "cypressAi"
     },
     {
       "day": 4,
@@ -256,7 +256,8 @@ window.TRIP = {
       "下車參觀",
       "鳥岩、圓石灘與孤柏為行程介紹的代表景觀；停靠依領隊安排。",
       "這條景觀道路於 1881 年開始接待遊客，早期甚至以馬車遊覽。蒙特雷半島的岩岸、浪蝕地形與耐風植物呈現太平洋沿岸環境的特色。孤柏成為地方象徵，也提醒旅客自然地景與私人土地管理、觀光經濟之間存在長期關係。若封閉，旅行社安排蒙特雷罐頭城替代。",
-      "https://www.pebblebeach.com/17-mile-drive/"
+      "https://www.pebblebeach.com/17-mile-drive/",
+      "cypressAi"
     ],
     "carmel": [
       "卡梅爾小鎮",
@@ -280,7 +281,8 @@ window.TRIP = {
       "下車參觀",
       "沙漠中的戶外公共藝術。",
       "瑞士藝術家 Ugo Rondinone 以鮮豔彩色巨石堆疊出大型作品，將人工色彩置於自然沙漠中。它並非古代遺址，而是現代藝術對人類活動、自然地景與都市邊界的詮釋。觀賞時請留在指定區域，勿攀爬。",
-      "https://sevenmagicmountains.com/"
+      "https://sevenmagicmountains.com/",
+      "desertArtAi"
     ],
     "grand": [
       "大峽谷國家公園",
@@ -297,7 +299,8 @@ window.TRIP = {
       "安排參觀",
       "旅行社安排 Canyon X，而非保證上、下羚羊峽谷。",
       "狹縫峽谷由水流長期侵蝕砂岩形成，洪水與泥沙是雕刻岩壁的重要力量。岩石的色彩與曲面受礦物、風化、光線角度影響。這裡位於納瓦荷族土地，原住民族的治理、文化及導覽規範是認識景點的重要一環。不是所有時段都有光束，且行程順序可能因預約而改變。依旅行社資料，禁止攜帶包包、自拍桿、腳架、嬰兒車、無人機及寵物；遵守現場規則。",
-      "https://discovernavajo.com/"
+      "https://discovernavajo.com/",
+      "canyonXAi"
     ],
     "horseshoe": [
       "馬蹄灣",
@@ -354,7 +357,8 @@ window.TRIP = {
       "入內參觀",
       "預計 11:00–17:00；實際以領隊與園方安排為準。",
       "環球影城結合影視製作與主題遊樂園。攝影棚、外景場地與聲光技術展現電影如何透過布景、視覺特效及敘事形成觀眾體驗。2023 年開幕的超級任天堂世界呈現影視娛樂與電玩文化的跨媒體發展。設施是否開放與實際可體驗項目，以園方公告及當日時間為準。",
-      "https://www.universalstudioshollywood.com/web/en/us/things-to-do/rides-and-attractions/the-world-famous-studio-tour"
+      "https://www.universalstudioshollywood.com/web/en/us/things-to-do/rides-and-attractions/the-world-famous-studio-tour",
+      "studioAi"
     ]
   },
   "photos": {
@@ -417,6 +421,42 @@ window.TRIP = {
       "licenseUrl": "https://www.loc.gov/item/00650024/",
       "width": 824,
       "height": 635
+    },
+    "cypressAi": {
+      "name": "17 哩海岸・孤柏（AI 示意，非實拍）",
+      "src": "assets/images/cypress-ai.webp",
+      "author": "OpenAI ImageGen",
+      "license": "AI 生成示意圖，非實景照片",
+      "generated": true,
+      "width": 1199,
+      "height": 675
+    },
+    "canyonXAi": {
+      "name": "狹縫峽谷光影（AI 示意，非 Canyon X 實拍）",
+      "src": "assets/images/canyon-x-ai.webp",
+      "author": "OpenAI ImageGen",
+      "license": "AI 生成示意圖，非實景照片",
+      "generated": true,
+      "width": 1199,
+      "height": 675
+    },
+    "desertArtAi": {
+      "name": "沙漠彩色裝置藝術（AI 示意，非七彩巨石原作）",
+      "src": "assets/images/desert-art-ai.webp",
+      "author": "OpenAI ImageGen",
+      "license": "AI 生成示意圖，非實景照片",
+      "generated": true,
+      "width": 1199,
+      "height": 675
+    },
+    "studioAi": {
+      "name": "電影主題街景（AI 示意，非環球影城實拍）",
+      "src": "assets/images/studio-ai.webp",
+      "author": "OpenAI ImageGen",
+      "license": "AI 生成示意圖，非實景照片",
+      "generated": true,
+      "width": 1199,
+      "height": 675
     }
   },
   "source": "雄獅旅遊團號 27AB204CIA-T，2026/12/09 更新，20 頁展開版 PDF，頁 2、11–20",
