@@ -1,0 +1,75 @@
+[
+  {
+    "key": "coast",
+    "name": "金門大橋",
+    "file": "Golden gate bridge in San Francisco.jpg",
+    "author": "Jon Sullivan",
+    "license": "公有領域",
+    "flip": true,
+    "activate": true
+  },
+  {
+    "key": "canyon",
+    "name": "大峽谷南緣",
+    "file": "Grand Canyon view South Rim.jpg",
+    "author": "Ron Clausen",
+    "license": "CC0",
+    "activate": true
+  },
+  {
+    "key": "bend",
+    "name": "馬蹄灣",
+    "file": "Horseshoe bend (Unsplash).jpg",
+    "author": "Ken Cheung",
+    "license": "CC0",
+    "activate": true
+  },
+  {
+    "key": "cypress",
+    "name": "17 哩海岸・孤柏",
+    "file": "Lone Cypress April 1990.jpg",
+    "author": "Ron Clausen",
+    "license": "CC0",
+    "activate": false
+  },
+  {
+    "key": "mojave",
+    "name": "莫哈維沙漠地景",
+    "file": "Mojave Desert landscape (50695344363).jpg",
+    "author": "詳見來源",
+    "license": "公有領域",
+    "activate": false
+  },
+  {
+    "key": "vegas",
+    "name": "拉斯維加斯天際線",
+    "file": "Las Vegas skyline. (39596477442).jpg",
+    "author": "詳見來源",
+    "license": "CC0",
+    "activate": false
+  },
+  {
+    "key": "hollywood",
+    "name": "好萊塢標誌",
+    "file": "Hollywood sign.jpg",
+    "author": "Jon Sullivan",
+    "license": "公有領域",
+    "activate": false
+  },
+  {
+    "key": "palace",
+    "name": "舊金山藝術宮",
+    "file": "Palace of Fine Arts - San Francisco, CA - DSC02408.jpg",
+    "author": "Daderot",
+    "license": "CC0",
+    "activate": false
+  },
+  {
+    "key": "dam",
+    "name": "格蘭峽谷水壩",
+    "file": "Glen Canyon Dam02.jpg",
+    "author": "詳見來源",
+    "license": "公有領域",
+    "activate": false
+  }
+]
