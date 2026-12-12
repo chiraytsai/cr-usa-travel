@@ -9,3 +9,6 @@ main{max-width:900px;margin:auto;padding:0 clamp(15px,4vw,40px) 24px}.hero{overf
 
 /* V1.3 AI 示意圖標示：確保手機圖說清楚可辨。 */
 .photo-tile.generated-photo figcaption{background:rgba(31,45,56,.92);padding:8px 10px;font-size:12px;line-height:1.45;white-space:normal}
+
+/* V1.4 路線與美食 */
+.route-schematic{margin:12px 0;padding:12px;border:1px solid var(--line);background:#f7f1e7;border-radius:10px;color:var(--coast)}.route-schematic svg{display:block;width:100%;max-width:420px;height:auto;margin:6px auto 0}.food-title{font-size:15px;margin:5px 0;color:var(--coast)}

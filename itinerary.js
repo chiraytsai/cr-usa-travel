@@ -1,4 +1,4 @@
-/* 行程資料：旅行社 PDF；延伸攻略與購物為另列參考。 */
+/* 行程與延伸資料 */
 window.TRIP = {
   "days": [
     {
@@ -680,5 +680,220 @@ window.TRIP = {
       "official": "https://www.citadeloutlets.com/",
       "distanceSource": "https://www.rome2rio.com/s/Hollywood-Walk-of-Fame/Citadel-Outlets"
     }
-  ]
+  ],
+  "routeSteps": {
+    "1": [
+      "桃園機場",
+      "跨太平洋航班",
+      "舊金山機場"
+    ],
+    "2": [
+      "藝術宮",
+      "金門大橋",
+      "漁人碼頭",
+      "索薩利托遊船",
+      "九曲花街"
+    ],
+    "3": [
+      "舊金山",
+      "17 哩海岸／卡梅爾",
+      "佛雷斯諾"
+    ],
+    "4": [
+      "佛雷斯諾",
+      "巴斯托 Outlet",
+      "七彩巨石",
+      "拉斯維加斯"
+    ],
+    "5": [
+      "拉斯維加斯",
+      "大峽谷",
+      "佩姬鎮"
+    ],
+    "6": [
+      "佩姬鎮",
+      "X 羚羊峽谷",
+      "馬蹄灣",
+      "格蘭威爾水壩",
+      "拉斯維加斯"
+    ],
+    "7": [
+      "North Premium Outlets",
+      "洛杉磯"
+    ],
+    "8": [
+      "星光大道",
+      "中國戲院／杜比劇院",
+      "環球影城",
+      "洛杉磯機場"
+    ],
+    "9": [
+      "洛杉磯起飛（前晚）",
+      "跨國際換日線",
+      "飛行途中"
+    ],
+    "10": [
+      "桃園機場抵達"
+    ]
+  },
+  "routeLegs": {
+    "3": [
+      "145 km",
+      "260 km"
+    ],
+    "4": [
+      "380 km",
+      "",
+      ""
+    ],
+    "5": [
+      "450 km",
+      "213 km"
+    ],
+    "6": [
+      "7 km",
+      "",
+      "",
+      "440 km（長途段參考）"
+    ],
+    "7": [
+      "435 km"
+    ]
+  },
+  "foodGuide": [
+    [
+      "D2｜舊金山",
+      "Clam chowder in a sourdough bread bowl",
+      "酸麵包碗蛤蜊濃湯",
+      "Could we get a clam chowder in a bread bowl?",
+      "請給我們一份酸麵包碗蛤蜊濃湯。",
+      "https://www.sftravel.com/article/where-to-find-best-clam-chowder-san-francisco"
+    ],
+    [
+      "D2｜舊金山",
+      "Cioppino",
+      "舊金山風味海鮮燉湯",
+      "What's in the cioppino?",
+      "這道海鮮燉湯有哪些食材？",
+      "https://www.sftravel.com/article/your-guide-to-cioppino-san-franciscos-beloved-bowl-bay"
+    ],
+    [
+      "D2｜舊金山",
+      "Hot fudge sundae",
+      "熱巧克力醬聖代",
+      "Could I get a hot fudge sundae, please?",
+      "請給我一份熱巧克力醬聖代。",
+      "https://www.ghirardelli.com/storelocations-sanfranciscosquare"
+    ],
+    [
+      "D4｜巴斯托",
+      "Double-Double",
+      "雙層牛肉起司漢堡",
+      "I'd like a Double-Double, please.",
+      "請給我一份雙層牛肉起司漢堡。",
+      "https://www.in-n-out.com/menu/"
+    ],
+    [
+      "D4｜巴斯托",
+      "Vanilla shake",
+      "香草奶昔",
+      "Could I get a vanilla shake?",
+      "請給我一杯香草奶昔。",
+      "https://www.in-n-out.com/menu/"
+    ],
+    [
+      "沿途餐飲",
+      "Chocolate chip cookie",
+      "巧克力豆餅乾",
+      "Do you have chocolate chip cookies?",
+      "請問有巧克力豆餅乾嗎？",
+      ""
+    ],
+    [
+      "D8｜好萊塢",
+      "Theme park snacks",
+      "主題樂園點心",
+      "What snacks would you recommend?",
+      "你推薦什麼點心？",
+      "https://www.universalstudioshollywood.com/web/en/us"
+    ]
+  ],
+  "deepHistory": {
+    "palace": [
+      [
+        "1848–1850｜淘金熱與移民",
+        "加州發現黃金後，來自不同地區的移民湧入，華人也在這段時期大量抵達；港口、商業與城市社群因此迅速改變。華人移民的經歷包含工作、建立社群與面對排斥，並非單純的淘金致富故事。",
+        "https://www.loc.gov/classroom-materials/immigration/chinese/searching-for-the-gold-mountain/"
+      ],
+      [
+        "1906–1915｜震後重建",
+        "1906 年地震與火災重創舊金山，包含華埠；九年後舉辦萬國博覽會。藝術宮是理解城市重新塑造形象的具體例子。",
+        "https://blogs.loc.gov/teachers/2015/03/tragedy-and-transformation-looking-at-san-franciscos-chinatown-with-primary-sources/"
+      ]
+    ],
+    "bridge": [
+      [
+        "1933–1937｜興建與通車",
+        "懸索橋把橋面荷重經吊索傳到主纜，再由橋塔及錨碇承擔。工程的意義不只是跨度，也在於跨越海峽帶來的風、海流與施工條件。",
+        "https://www.goldengate.org/exhibits/facts-and-figures-about-the-bridge/"
+      ],
+      [
+        "現代｜抗震改善",
+        "原始設計完成後，地震工程知識持續更新；1989 年 Loma Prieta 地震促成更深入的抗震評估與補強計畫。歷史地標的保存也包括持續改善結構性能。",
+        "https://www.goldengate.org/district/district-projects/seismic-retrofit/"
+      ]
+    ],
+    "seventeen": [
+      [
+        "海岸地質｜觀察線索",
+        "波浪反覆作用於岩岸，裂隙與岩石性質影響侵蝕結果；海岸樹木則面對強風、鹽霧與有限土壤。請把孤柏外形理解為環境與生長條件長期作用的結果，而非單次事件。",
+        "https://www.pebblebeach.com/17-mile-drive/"
+      ]
+    ],
+    "carmel": [
+      [
+        "藝術交流｜張大千",
+        "張大千旅居加州時的創作可放在跨國移動與中國繪畫技法轉變的脈絡理解。此為小鎮文化背景，不代表團體會進入其故居。",
+        "https://exhibitions.asianart.org/exhibitions/chang-dai-chien-painting-from-heart-to-hand/"
+      ]
+    ],
+    "grand": [
+      [
+        "約 18 億年前｜古老基底岩",
+        "峽谷底部的古老岩石記錄早期地殼演化；不同岩層的形成時間與峽谷被河流切割的時間要分開理解。",
+        "https://www.nps.gov/articles/000/grcatime-numeric-ages.htm"
+      ],
+      [
+        "約 2.7 億年前｜上方沉積岩",
+        "峽谷頂緣部分岩層可追溯至約 2.7 億年前。水平或近水平岩層可用地層疊置原理理解相對年代，但仍需留意不整合與後期變形。",
+        "https://www.nps.gov/articles/nps-geodiversity-atlas-grand-canyon-national-park-arizona.htm"
+      ],
+      [
+        "約 500–600 萬年前｜現代河流與峽谷",
+        "科羅拉多河較年輕的河段年代約 500–600 萬年；河流整合、侵蝕與地形演化共同塑造峽谷。這個估計不等於所有峽谷區段同時形成。",
+        "https://www.nps.gov/grca/learn/nature/grca-geology.htm"
+      ]
+    ],
+    "canyonx": [
+      [
+        "地質與光線｜狹縫中的色彩",
+        "砂岩中的礦物、岩壁形態、散射與反射光共同影響色彩。相機白平衡及曝光也會改變照片觀感；不宜以照片顏色直接判定岩石化學組成。納瓦荷族土地及導覽規範需尊重。",
+        "https://discovernavajo.com/"
+      ]
+    ],
+    "dam": [
+      [
+        "自然河流與工程系統",
+        "比較水壩上游蓄水區、馬蹄灣曲流及大峽谷下游侵蝕地貌，能理解流量調節與泥沙輸送如何連結人類工程與自然系統。",
+        "https://www.usbr.gov/uc/rm/crsp/gc/"
+      ]
+    ],
+    "walk": [
+      [
+        "電影產業｜從製作到城市地標",
+        "好萊塢星光大道是娛樂產業的公共紀念空間；電影院、片廠及頒獎典禮反映製作、放映、宣傳與觀眾文化的不同環節。",
+        "https://walkoffame.com/"
+      ]
+    ]
+  }
 };
