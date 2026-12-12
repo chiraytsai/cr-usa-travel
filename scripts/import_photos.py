@@ -22,10 +22,24 @@ TARGET = ROOT / 'assets/images'
 AGENT = 'AmericanWestTravelPhotoImporter/1.0 (one-time static website asset import)'
 LIMIT = 35 * 1024 * 1024
 
-def fetch_image(filename):
-    name = filename.replace(' ', '_')
-    md5 = hashlib.md5(name.encode('utf-8')).hexdigest()
-    url = 'https://upload.wikimedia.org/wikipedia/commons/' + md5[0] + '/' + md5[:2] + '/' + quote(name, safe='')
+def fetch_image(item):
+    filename = item['file']
+    url = item.get('url')
+    if item.get('catalog'):
+        request = Request(item['catalog'], headers={'User-Agent': AGENT, 'Accept': 'application/json'})
+        with urlopen(request, timeout=45) as response:
+            record = json.load(response)
+        options = []
+        for resource in record.get('resources', []):
+            for group in resource.get('files', []):
+                for img in group:
+                    if img.get('mimetype') == 'image/jpeg' and img.get('url'):
+                        options.append(img)
+        if not options:
+            raise ValueError('LOC 未提供 JPEG 圖片')
+        url = min(options, key=lambda img: abs((img.get('width') or 0)-1200))['url']
+    if not url or not url.startswith('https://'):
+        raise ValueError('未指定 HTTPS 圖片來源')
     req = Request(url, headers={'User-Agent': AGENT, 'Accept': 'image/*'})
     for attempt in range(2):
         try:
@@ -85,9 +99,9 @@ def main():
                     raise ValueError('原圖過大')
                 raw = raw_path.read_bytes()
             else:
-                raw = fetch_image(item['file'])
+                raw = fetch_image(item)
                 time.sleep(2)
-            data, size = optimize(raw, item.get('flip', False))
+            data, size = optimize(raw)
             staged.append((item, data, size))
         except Exception as exc:
             errors.append((item, str(exc)))
@@ -101,7 +115,7 @@ def main():
     for item, data, size in staged:
         p = TARGET / (item['key'] + '.webp')
         p.write_bytes(data)
-        report.append({**item, 'path': p.relative_to(ROOT).as_posix(), 'bytes': len(data), 'dimensions': list(size), 'source': 'https://commons.wikimedia.org/wiki/File:' + quote(item['file'].replace(' ', '_'))})
+        report.append({**item, 'path': p.relative_to(ROOT).as_posix(), 'bytes': len(data), 'dimensions': list(size), 'source': item['page']})
         print(p.name, size, len(data), 'bytes')
     (TARGET / 'import-report.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print('匯入完成；仍須檢查照片內容並切換 itinerary.js 路徑。')
