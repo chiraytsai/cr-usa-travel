@@ -282,7 +282,7 @@ window.TRIP = {
       "沙漠中的戶外公共藝術。",
       "瑞士藝術家 Ugo Rondinone 以鮮豔彩色巨石堆疊出大型作品，將人工色彩置於自然沙漠中。它並非古代遺址，而是現代藝術對人類活動、自然地景與都市邊界的詮釋。觀賞時請留在指定區域，勿攀爬。",
       "https://sevenmagicmountains.com/",
-      "desertArtAi"
+      "mojave"
     ],
     "grand": [
       "大峽谷國家公園",
@@ -434,15 +434,6 @@ window.TRIP = {
     "canyonXAi": {
       "name": "狹縫峽谷光影（AI 示意，非 Canyon X 實拍）",
       "src": "assets/images/canyon-x-ai.webp",
-      "author": "OpenAI ImageGen",
-      "license": "AI 生成示意圖，非實景照片",
-      "generated": true,
-      "width": 1199,
-      "height": 675
-    },
-    "desertArtAi": {
-      "name": "沙漠彩色裝置藝術（AI 示意，非七彩巨石原作）",
-      "src": "assets/images/desert-art-ai.webp",
       "author": "OpenAI ImageGen",
       "license": "AI 生成示意圖，非實景照片",
       "generated": true,
