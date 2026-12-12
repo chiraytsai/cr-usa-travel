@@ -359,10 +359,10 @@ window.TRIP = {
   "photos": {
     "coast": {
       "name": "金門大橋",
-      "src": "https://upload.wikimedia.org/wikipedia/commons/3/3e/GoldenGateBridge.jpg",
-      "author": "Peter Craig",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Golden_gate_bridge_in_San_Francisco.jpg",
+      "author": "Jon Sullivan",
       "license": "公有領域",
-      "page": "https://commons.wikimedia.org/wiki/File:GoldenGateBridge.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Golden_gate_bridge_in_San_Francisco.jpg",
       "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
     },
     "canyon": {
