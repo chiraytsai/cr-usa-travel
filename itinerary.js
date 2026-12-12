@@ -1,4 +1,4 @@
-/* 行程資料與延伸知識分開；歷史內容非旅行社安排。 */
+/* 行程資料：旅行社 PDF；延伸攻略與購物為另列參考。 */
 window.TRIP = {
   "days": [
     {
@@ -359,26 +359,258 @@ window.TRIP = {
   "photos": {
     "coast": {
       "name": "金門大橋",
-      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Golden_Gate_Bridge_in_San_Franciso%2C_California.jpg/1024px-Golden_Gate_Bridge_in_San_Franciso%2C_California.jpg",
-      "author": "Gs970",
-      "license": "CC BY-SA 4.0",
-      "page": "https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_in_San_Franciso,_California.jpg"
+      "src": "https://upload.wikimedia.org/wikipedia/commons/3/3e/GoldenGateBridge.jpg",
+      "author": "Peter Craig",
+      "license": "公有領域",
+      "page": "https://commons.wikimedia.org/wiki/File:GoldenGateBridge.jpg",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
     },
     "canyon": {
       "name": "大峽谷南緣",
       "src": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Grand_Canyon_view_South_Rim.jpg",
       "author": "Ron Clausen",
       "license": "CC0",
-      "page": "https://commons.wikimedia.org/wiki/File:Grand_Canyon_view_South_Rim.jpg"
+      "page": "https://commons.wikimedia.org/wiki/File:Grand_Canyon_view_South_Rim.jpg",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     "bend": {
       "name": "馬蹄灣",
-      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Horseshoe_Bend_Arizona_dllu.jpg/1024px-Horseshoe_Bend_Arizona_dllu.jpg",
-      "author": "Dllu",
-      "license": "CC BY-SA 4.0",
-      "page": "https://commons.wikimedia.org/wiki/File:Horseshoe_Bend_Arizona_dllu.jpg"
+      "src": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Horseshoe_bend_%28Unsplash%29.jpg",
+      "author": "原作者詳見來源頁",
+      "license": "CC0",
+      "page": "https://commons.wikimedia.org/wiki/File:Horseshoe_bend_(Unsplash).jpg",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     }
   },
   "source": "雄獅旅遊團號 27AB204CIA-T，2026/12/09 更新，20 頁展開版 PDF，頁 2、11–20",
-  "sourceUrl": "https://travel.liontravel.com/detail?NormGroupID=571e16cc-9021-4307-add6-acd33a9a2199&GroupID=27AB204CIA-T&TourSource=Lion&Platform=APP"
+  "sourceUrl": "https://travel.liontravel.com/detail?NormGroupID=571e16cc-9021-4307-add6-acd33a9a2199&GroupID=27AB204CIA-T&TourSource=Lion&Platform=APP",
+  "travelTimes": {
+    "3": {
+      "distance": "約 405 km（PDF 145＋260 km）",
+      "time": "約 5～6.5 小時",
+      "note": "不含海岸停靠、午餐與休息；平均車速估 65–85 km/h。"
+    },
+    "4": {
+      "distance": "約 634 km（PDF 380 km＋巴斯托至拉斯維加斯約 254 km）",
+      "time": "約 7.5～10 小時",
+      "note": "巴斯托至拉斯維加斯為外部道路里程估算；不含購物、七彩巨石及餐休。",
+      "source": "https://www.travelmath.com/drive-distance/from/Barstow,+CA/to/Las+Vegas,+NV"
+    },
+    "5": {
+      "distance": "約 663 km（PDF 450＋213 km）",
+      "time": "約 8～10.5 小時",
+      "note": "不含大峽谷停留及休息；冬季道路、園區及天候可能增加耗時。"
+    },
+    "6": {
+      "distance": "至少約 447 km（PDF 7＋440 km，未包含全部短程接駁）",
+      "time": "約 5.5～7 小時以上",
+      "note": "不含峽谷導覽、馬蹄灣、餐休及當地未列里程；注意跨時區。"
+    },
+    "7": {
+      "distance": "約 435 km（PDF）",
+      "time": "約 5～7 小時",
+      "note": "不含 Outlet 約 2–3 小時停留與餐休；洛杉磯車流可能增加耗時。"
+    }
+  },
+  "highlights": {
+    "sfo": {
+      "photo": "機場航廈、抵達紀念照；避免拍攝安檢與入境管制區。"
+    },
+    "palace": {
+      "photo": "圓頂與湖面倒影、柱廊對稱構圖。"
+    },
+    "bridge": {
+      "photo": "從團體安排的觀景處拍攝橘紅橋塔與海灣全景。"
+    },
+    "wharf": {
+      "photo": "漁人碼頭招牌、海港與船隻；若有餘裕再前往 Pier 39。",
+      "food": "Ghirardelli 巧克力、熱巧克力與聖代；可參考漁人碼頭附近的酸麵包或蛤蜊濃湯。Ghirardelli Square 須有自由活動時間才前往。",
+      "source": "https://www.ghirardelli.com/storelocations-sanfranciscosquare"
+    },
+    "ferry": {
+      "photo": "遊船甲板允許區域內拍攝金門大橋、海岸與舊金山市景。"
+    },
+    "lombard": {
+      "photo": "從公共步道拍攝八彎街道與坡地景觀，不站在車道上。"
+    },
+    "seventeen": {
+      "photo": "鳥岩、圓石灘、孤柏；實際停靠點依旅行社安排。"
+    },
+    "carmel": {
+      "photo": "Ocean Avenue 街景、特色小屋及花園。",
+      "food": "可在市中心找在地咖啡、巧克力與烘焙點心，依實際自由時間選擇。",
+      "source": "https://carmelplaza.com/"
+    },
+    "barstow": {
+      "brands": "Nike、Levi’s、Coach、adidas、Columbia、Polo Ralph Lauren、Kate Spade。建議優先確認鞋款、牛仔褲、外套與包款；停留約 1.5 小時。",
+      "food": "當日已安排 In-N-Out 漢堡餐；奶昔、薯條或 Double-Double 可依實際團餐內容及個人喜好詢問。",
+      "source": "https://www.craigrealtygroup.com/outlet-center/barstow-1027",
+      "foodSource": "https://www.in-n-out.com/menu"
+    },
+    "magic": {
+      "photo": "彩色巨石與遠方沙漠山脈，使用指定觀賞區，不攀爬藝術品。"
+    },
+    "grand": {
+      "photo": "安全觀景區內拍攝峽谷層次、遠景及家人合照；不跨越護欄。",
+      "food": "可留意園區遊客中心或餐飲據點的熱飲、點心，開放狀況以園方公告為準。",
+      "source": "https://www.nps.gov/grca/planyourvisit/index.htm"
+    },
+    "canyonx": {
+      "photo": "在導覽允許區域拍攝砂岩紋理及自然光影；不保證光束，不使用違規腳架。"
+    },
+    "horseshoe": {
+      "photo": "在安全觀景區拍攝河流大彎與紅岩全景；勿接近未防護崖緣。"
+    },
+    "dam": {
+      "photo": "若有安排停留，可在指定公共觀景處拍水壩與鮑威爾湖；參觀方式未確認。"
+    },
+    "north": {
+      "brands": "Nike、adidas、Coach、Levi’s、Michael Kors、Kate Spade、Tory Burch、lululemon。依官方品牌名錄作為出發前比較，不保證價格與庫存；停留約 2–3 小時。",
+      "food": "購物中心有餐飲選項，可依當天店家營業情況選擇飲料、點心及午餐。",
+      "source": "https://www.premiumoutlets.com/brands/center/las-vegas-north"
+    },
+    "walk": {
+      "photo": "喜歡的電影人星形標記及好萊塢街景，留意行人動線。"
+    },
+    "chinese": {
+      "photo": "戲院外觀、公共區域的名人手印腳印。"
+    },
+    "dolby": {
+      "photo": "劇院外觀及入口，並非保證內部導覽。"
+    },
+    "universal": {
+      "photo": "環球地球標誌、霍格華茲城堡、SUPER NINTENDO WORLD 園區造景。",
+      "food": "Toadstool Cafe 主題餐點、園內奶油啤酒（無酒精品項須確認）、爆米花與甜點；依當日供應及排隊時間選擇。",
+      "source": "https://www.universalstudioshollywood.com/web/en/us"
+    }
+  },
+  "universalGuide": [
+    [
+      "影城之旅｜Studio Tour",
+      "了解電影攝影棚及外景；以園方設施公告及乘坐限制為準。"
+    ],
+    [
+      "超級任天堂世界｜Mario Kart: Bowser’s Challenge",
+      "遊戲主題場景與互動體驗；先查園區入場、身高及乘坐規範。"
+    ],
+    [
+      "哈利波特園區｜The Wizarding World of Harry Potter",
+      "城堡、活米村及魔法主題商店；設施請依各人狀況和園方安全規範選擇。"
+    ],
+    [
+      "寵物當家｜The Secret Life of Pets: Off the Leash",
+      "動畫主題室內設施；開放及乘坐要求以現場為準。"
+    ],
+    [
+      "神偷奶爸主題區｜Despicable Me",
+      "動畫主題造景、紀念品及園區體驗；留意設施公告。"
+    ]
+  ],
+  "shopping": [
+    {
+      "day": "D2｜舊金山",
+      "name": "Ghirardelli Square",
+      "kind": "商店街・甜點",
+      "address": "900 North Point St, San Francisco, CA 94109, USA",
+      "origin": "Fisherman's Wharf, San Francisco, CA, USA",
+      "originLabel": "漁人碼頭（區域參考）",
+      "distance": "約 0.7–0.8 km（參考距離）",
+      "mode": "walking",
+      "desc": "巧克力、聖代、海港商店；需自行確認自由時間。",
+      "official": "https://www.ghirardellisq.com/visit",
+      "distanceSource": "https://www.rome2rio.com/s/Fishermans-Wharf/Ghirardelli-Square"
+    },
+    {
+      "day": "D3｜卡梅爾",
+      "name": "Carmel Plaza",
+      "kind": "市中心商場",
+      "address": "Ocean Avenue & Mission Street, Carmel-by-the-Sea, CA 93921, USA",
+      "origin": "Ocean Avenue and Mission Street, Carmel-by-the-Sea, CA, USA",
+      "originLabel": "卡梅爾市中心 Ocean Ave × Mission St",
+      "distance": "約 0 km（商場就在路口；下車點未定）",
+      "mode": "walking",
+      "desc": "精品、咖啡與地方食品，適合短時間逛街。",
+      "official": "https://carmelplaza.com/directions/"
+    },
+    {
+      "day": "D4｜巴斯托",
+      "name": "Outlets at Barstow",
+      "kind": "Outlet・原訂行程",
+      "address": "2796 Tanger Way, Barstow, CA 92311, USA",
+      "origin": "Outlets at Barstow, Barstow, CA, USA",
+      "originLabel": "當日安排的 Outlet",
+      "distance": "0 km（行程內）",
+      "mode": "walking",
+      "desc": "Nike、Coach、Levi’s、adidas 等；約 1.5 小時。",
+      "official": "https://www.theoutletsatbarstow.com/",
+      "brandSource": "https://www.craigrealtygroup.com/outlet-center/barstow-1027",
+      "included": true
+    },
+    {
+      "day": "D4／D6｜拉斯維加斯",
+      "name": "Fashion Show Las Vegas",
+      "kind": "大型商場",
+      "address": "3200 Las Vegas Blvd S, Las Vegas, NV 89109, USA",
+      "origin": "Fontainebleau Las Vegas, Las Vegas, NV, USA",
+      "originLabel": "Strip 北段地標 Fontainebleau（候選飯店，未確定入住）",
+      "distance": "約 3.2 km（路程參考）",
+      "mode": "driving",
+      "desc": "百貨、服飾、鞋款、餐飲；建議確認可用自由時間。",
+      "official": "https://www.fslv.com/en/visit/",
+      "distanceSource": "https://www.rome2rio.com/s/Fontainebleau-Las-Vegas/Fashion-Show-Mall"
+    },
+    {
+      "day": "D7｜拉斯維加斯",
+      "name": "Las Vegas North Premium Outlets",
+      "kind": "Outlet・原訂行程",
+      "address": "875 S Grand Central Pkwy, Las Vegas, NV 89106, USA",
+      "origin": "Fontainebleau Las Vegas, Las Vegas, NV, USA",
+      "originLabel": "行程內；另以 Strip 北段 Fontainebleau 為參考",
+      "distance": "0 km（行程內）；地標出發約 4 km 車程",
+      "mode": "driving",
+      "desc": "Nike、Coach、Levi’s、Michael Kors、Tory Burch 等；約 2–3 小時。",
+      "official": "https://www.premiumoutlets.com/outlet/las-vegas-north",
+      "brandSource": "https://www.premiumoutlets.com/brands/center/las-vegas-north",
+      "distanceSource": "https://www.rome2rio.com/s/Fontainebleau-Las-Vegas/Las-Vegas-North-Premium-Outlets",
+      "included": true
+    },
+    {
+      "day": "D8｜洛杉磯",
+      "name": "Universal CityWalk Hollywood",
+      "kind": "園區旁商店街",
+      "address": "100 Universal City Plaza, Universal City, CA 91608, USA",
+      "origin": "Universal Studios Hollywood entrance, Universal City, CA, USA",
+      "originLabel": "環球影城入口",
+      "distance": "相鄰，約 0–0.5 km（步行估算）",
+      "mode": "walking",
+      "desc": "電影周邊、服飾、餐飲；不用購買 CityWalk 入場券，仍須留意集合時間。",
+      "official": "https://www.universalstudioshollywood.com/web/en/us/things-to-do/lands/citywalk"
+    },
+    {
+      "day": "D8｜洛杉磯",
+      "name": "The Grove",
+      "kind": "大型商場",
+      "address": "189 The Grove Drive, Los Angeles, CA 90036, USA",
+      "origin": "Hollywood Walk of Fame, Los Angeles, CA, USA",
+      "originLabel": "好萊塢星光大道（區域參考）",
+      "distance": "約 4–8 km（參考區間，依起點與路線）",
+      "mode": "driving",
+      "desc": "時尚、生活用品及餐飲；非原訂行程，時間緊迫時不建議特地前往。",
+      "official": "https://thegrovela.com/visit/",
+      "distanceSource": "https://www.rome2rio.com/s/Hollywood-Walk-of-Fame/The-Grove-at-Farmers-Market"
+    },
+    {
+      "day": "D8｜洛杉磯",
+      "name": "Citadel Outlets",
+      "kind": "Outlet・額外參考",
+      "address": "100 Citadel Drive, Los Angeles, CA 90040, USA",
+      "origin": "Hollywood Walk of Fame, Los Angeles, CA, USA",
+      "originLabel": "好萊塢星光大道",
+      "distance": "約 21 km（13.3 mi 道路參考）",
+      "mode": "driving",
+      "desc": "大型品牌折扣中心；當日環球影城及返程航班時間有限，僅在領隊確認有餘裕時考慮。",
+      "official": "https://www.citadeloutlets.com/",
+      "distanceSource": "https://www.rome2rio.com/s/Hollywood-Walk-of-Fame/Citadel-Outlets"
+    }
+  ]
 };
