@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f1e7"><meta name="description" content="2027 美西十日旅行手冊｜加州海岸到紅岩峽谷">
+<title>美西・壯闊之旅｜American West 2027</title>
+<link rel="stylesheet" href="./styles.css"><script defer src="./itinerary.js"></script><script defer src="./app.js"></script>
+</head>
+<body>
+<div class="shell"><header class="masthead"><div class="brand"><span class="sun">☀</span><span>AMERICAN WEST <strong>2027</strong></span></div><span class="top-tag">COAST TO CANYON</span></header>
+<main>
+<section id="view-home" class="view" aria-labelledby="home-title">
+<div class="hero"><div class="hero-photo-grid" id="hero-photos"></div><div class="hero-copy"><div class="eyebrow">CALIFORNIA · NEVADA · ARIZONA</div><h1 id="home-title">美西・壯闊之旅</h1><p class="hero-sub">從加州海岸到紅岩峽谷</p><p class="hero-date">2027.02.04 — 02.13　／　十日探索</p></div></div>
+<div class="stats"><article class="card stat"><small>旅程進度</small><strong id="trip-status">出發倒數</strong><span id="trip-detail">—</span></article><article class="card stat"><small>美西時間（洛杉磯）</small><strong id="home-time">—</strong><span id="home-date">—</span></article></div>
+<div class="section-label">TODAY'S JOURNEY</div><h2 class="heading" id="today-heading">今日行程</h2><div id="today-card" class="card"></div>
+<div class="section-label">TRAVEL COMPANION</div><h2 class="heading">常用工具</h2>
+<div class="quick-grid">
+<button class="quick" data-goto="itinerary"><span>⌖</span><strong>十天行程</strong><small>每日路線與故事</small></button>
+<button class="quick" data-goto="tools" data-anchor="fx"><span>$</span><strong>美元換算</strong><small>USD ↔ TWD</small></button>
+<button class="quick" data-goto="tools" data-anchor="language"><span>Aa</span><strong>美式英文</strong><small>翻譯與情境句</small></button>
+<button class="quick" data-goto="tools" data-anchor="weather"><span>☀</span><strong>各地天氣</strong><small>城市與國家公園</small></button>
+</div><p class="notice">旅程內容以雄獅行前說明會資料為準。所有時間、餐食與候選飯店都可能調整。</p>
+</section>
+<section id="view-itinerary" class="view" aria-labelledby="itinerary-title" hidden>
+<div class="page-head"><div class="eyebrow">THE ROAD AHEAD</div><h1 id="itinerary-title">十天行程</h1><p>每日路線、餐食與住宿；展開景點故事，深入探索美國歷史、地理與文化。</p></div>
+<div id="day-tabs" class="day-tabs" role="tablist" aria-label="旅遊日次"></div><div id="day-overview"></div><div id="stop-list"></div><p class="notice">延伸閱讀為補充知識，不代表旅行社額外安排。未列參觀方式者不自行推測。來源：雄獅旅遊 20 頁展開版 PDF。</p>
+</section>
+<section id="view-tools" class="view" aria-labelledby="tools-title" hidden>
+<div class="page-head"><div class="eyebrow">TRAVEL TOOLKIT</div><h1 id="tools-title">旅遊工具</h1><p>旅行中的換匯、英文、時間與單位換算，無需帳號。</p></div>
+<article class="card" id="fx"><div class="card-top"><div><small class="eyebrow">CURRENCY</small><h2>美元・台幣換算</h2></div><button class="text-button" id="fx-refresh">更新匯率</button></div><label for="fx-dir">換算方向</label><select id="fx-dir"><option value="usd">美元 → 台幣</option><option value="twd">台幣 → 美元</option></select><div class="two"><div><label for="fx-amount">金額</label><input type="number" min="0" id="fx-amount" value="100" inputmode="decimal"></div><div><label for="fx-rate">1 USD = TWD</label><input type="number" id="fx-rate" min="0" step="any" inputmode="decimal" placeholder="自動取得／手動輸入"></div></div><div class="result"><small>預估金額</small><strong id="fx-out">—</strong><span id="fx-status" aria-live="polite">等待參考匯率</span></div><p class="fine">Frankfurter 參考匯率，不含換匯價差及手續費；無網路可手動輸入。</p></article>
+<article class="card" id="language"><small class="eyebrow">AMERICAN ENGLISH</small><h2>中英翻譯・美式英文</h2><div class="two"><a class="action" href="https://translate.google.com/?sl=zh-TW&amp;tl=en&amp;op=translate" target="_blank" rel="noopener">中文 → 英文 ↗</a><a class="action" href="https://translate.google.com/?sl=en&amp;tl=zh-TW&amp;op=translate" target="_blank" rel="noopener">英文 → 中文 ↗</a></div><p class="fine">即時翻譯需網路；下方情境句已內建於網站，點選可放大出示及複製。</p><div id="phrases"></div></article>
+<article class="card"><small class="eyebrow">UNITS</small><h2>美制單位換算</h2><label for="unit-kind">換算類型</label><select id="unit-kind"><option value="fc">華氏 °F → 攝氏 °C</option><option value="cf">攝氏 °C → 華氏 °F</option><option value="mk">英里 mi → 公里 km</option><option value="km">公里 km → 英里 mi</option><option value="lk">磅 lb → 公斤 kg</option><option value="kl">公斤 kg → 磅 lb</option><option value="om">美制液量盎司 fl oz → mL</option><option value="mo">mL → 美制液量盎司 fl oz</option></select><label for="unit-number">數值</label><input id="unit-number" type="number" step="any" value="32" inputmode="decimal"><div class="result"><small>換算結果</small><strong id="unit-out">—</strong></div></article>
+<article class="card"><small class="eyebrow">CHECK YOUR TOTAL</small><h2>稅額及小費試算</h2><label for="bill">未稅金額（USD）</label><input type="number" id="bill" min="0" step="0.01" value="50" inputmode="decimal"><div class="two"><div><label for="tax">自訂銷售稅 %</label><input type="number" id="tax" min="0" step="0.1" value="0" inputmode="decimal"></div><div><label for="tip">自訂小費 %</label><input type="number" id="tip" min="0" step="0.1" value="0" inputmode="decimal"></div></div><div class="result"><small>稅額＋小費後總額</small><strong id="bill-out">—</strong><span id="bill-detail"></span></div><p class="fine">依未稅金額計算兩項；實際稅率、服務費與小費由帳單和個人選擇決定，不重複加計已含服務費。</p></article>
+<article class="card"><small class="eyebrow">TIME ZONES</small><h2>台灣與美西時間</h2><div id="clocks" class="clock-grid"></div><p class="fine">使用各地 IANA 時區，依裝置時鐘計算。2027 年 2 月亞利桑那州大部分地區比加州、內華達州快一小時；導覽集合以領隊通知為準。</p></article>
+<article class="card" id="weather"><small class="eyebrow">WEATHER</small><h2>沿途城市天氣</h2><div id="weather-links" class="two"></div><a class="action full" href="https://www.weather.gov/" target="_blank" rel="noopener">美國國家氣象局（NWS） ↗</a><p class="fine">此為外部天氣查詢，不將未取得的資料當作即時預報。</p></article>
+<article class="card"><small class="eyebrow">HOTEL QUICK CARD</small><h2>飯店地址卡</h2><p>正式住宿未確認，目前只列每日候選飯店品牌。收到行前說明會名單後再補實際英文地址、複製與導航功能。</p><button class="action" data-goto="itinerary">查看每日候選住宿</button></article>
+</section>
+<section id="view-checklist" class="view" aria-labelledby="check-title" hidden>
+<div class="page-head"><div class="eyebrow">BEFORE YOU GO</div><h1 id="check-title">行前清單</h1><p>出發準備與行李項目；勾選及新增資料只儲存於目前瀏覽器。</p></div><article class="card"><div class="card-top"><h2>準備進度</h2><strong id="check-count">—</strong></div><div class="progress"><div id="check-bar"></div></div><div id="check-groups"></div></article><article class="card"><h2>新增自訂事項</h2><form id="check-form" class="inline"><input id="check-input" maxlength="100" placeholder="輸入待辦事項" aria-label="待辦事項" required><button class="primary">新增</button></form><p class="fine" id="check-msg" role="status"></p></article><p class="notice">不跨手機同步。清除網站資料可能遺失勾選紀錄。</p>
+</section>
+<section id="view-info" class="view" aria-labelledby="info-title" hidden>
+<div class="page-head"><div class="eyebrow">TRIP ESSENTIALS</div><h1 id="info-title">重要資訊</h1><p>航班、住宿、入境及旅行社資訊集中查閱。</p></div>
+<article class="card"><h2>參考航班｜中華航空</h2><div class="flight"><small>2/4（四）去程</small><strong>TPE → SFO</strong><div>23:45 → 18:45（同日）</div><span>桃園至舊金山・11 小時</span></div><div class="flight"><small>2/11（四）回程</small><strong>LAX → TPE</strong><div>22:40 → 2/13 05:20（+2 日）</div><span>洛杉磯至桃園・14 小時 40 分</span></div><p class="fine">皆為各地當地時間。PDF 未列航班號碼及行李額度；最終以航空公司、旅行社說明會及機票為準。</p><a class="action" href="https://www.china-airlines.com/tw/zh" target="_blank" rel="noopener">中華航空官方網站 ↗</a></article>
+<article class="card"><h2>住宿・領隊・集合</h2><div class="info-row"><span>實際飯店與地址</span><strong>待正式通知</strong></div><div class="info-row"><span>領隊姓名、電話</span><strong>待正式通知</strong></div><div class="info-row"><span>集合時間與地點</span><strong>待正式通知</strong></div><div class="info-row"><span>行李額度</span><strong>待正式通知</strong></div><p class="fine">每日候選飯店已列在行程頁；拉斯維加斯兩晚預定五星 Fontainebleau Las Vegas 或同級。</p></article>
+<article class="card"><h2>入境與通訊準備</h2><p>確認護照及適用入境資格；ESTA 需使用美國官方網站，資格、費用與核准狀態以官方資訊為準。旅行社建議至少在出發 72 小時前完成申請，實際最好提早辦理。</p><a class="action" href="https://esta.cbp.dhs.gov/" target="_blank" rel="noopener">美國官方 ESTA ↗</a><p>PDF 贈送每人一張純上網 SIM 卡，4G、每日 1 GB，超過後降速，無通話／簡訊；手機相容性與偏遠地區訊號請向旅行社確認。</p></article>
+<article class="card"><h2>緊急資訊</h2><div class="info-row"><span>美國緊急救援</span><a href="tel:911">911</a></div><a class="action" href="https://www.boca.gov.tw/" target="_blank" rel="noopener">外交部領事事務局 ↗</a><p class="fine">勿將護照號碼、個人聯絡方式、證件照片或完整保單放到公開 GitHub 網站。</p></article>
+<article class="card"><h2>來源及照片授權</h2><p id="source-text"></p><a class="action" id="lion-link" target="_blank" rel="noopener">雄獅旅遊原行程 ↗</a><div id="credits"></div><p class="fine">照片為 Wikimedia Commons 授權實景，顯示時縮放／裁切；並非此次旅程的現場照片。</p></article>
+</section>
+<dialog id="phrase-dialog" aria-labelledby="phrase-en"><form method="dialog"><button class="close" aria-label="關閉">×</button></form><small class="eyebrow">SHOW THIS PHRASE</small><strong id="phrase-en"></strong><p id="phrase-zh"></p><button class="primary" id="phrase-copy" type="button">複製英文</button><p class="fine" id="copy-status" role="status"></p></dialog>
+</main>
+<footer>AMERICAN WEST 2027 · 家庭自用旅遊手冊 · 非雄獅官方網站</footer>
+<nav class="bottom-nav" aria-label="主要導覽"><button data-nav="home" aria-current="page"><span>⌂</span>今日</button><button data-nav="itinerary"><span>⌖</span>行程</button><button data-nav="tools"><span>✳</span>工具</button><button data-nav="checklist"><span>☑</span>清單</button><button data-nav="info"><span>ⓘ</span>資訊</button></nav>
+</div></body></html>
