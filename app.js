@@ -5,7 +5,7 @@ function node(tag,cls,text){const n=document.createElement(tag);if(cls)n.classNa
 function external(label,url,cls='action'){const a=node('a',cls,label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;}
 function map(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+', USA');}
 function photo(id,priority=false){const p=trip.photos[id];const figure=node('figure','photo-tile');if(!p)return figure;if(p.generated)figure.classList.add('generated-photo');const img=node('img');img.alt=p.name;img.loading=priority?'eager':'lazy';img.decoding='async';if(priority)img.fetchPriority=id==='coast'?'high':'auto';if(p.width&&p.height){img.width=p.width;img.height=p.height;}img.addEventListener('error',()=>{img.hidden=true;});img.src=p.src;figure.append(img,node('figcaption','',p.name));return figure;}
-function showView(view,anchor){const ids=['home','itinerary','tools','checklist','info'];if(!ids.includes(view))return;ids.forEach(v=>{$('view-'+v).hidden=v!==view;const b=document.querySelector('[data-nav="'+v+'"]');if(v===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});window.scrollTo({top:0,behavior:'auto'});if(anchor){requestAnimationFrame(()=>$(anchor)?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));}}
+function showView(view,anchor){const ids=['home','itinerary','tools','checklist','info'];if(!ids.includes(view))return;$('site-update-open').hidden=view!=='home';$('masthead-tag').hidden=view==='home';ids.forEach(v=>{$('view-'+v).hidden=v!==view;const b=document.querySelector('[data-nav="'+v+'"]');if(v===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});window.scrollTo({top:0,behavior:'auto'});if(anchor){requestAnimationFrame(()=>$(anchor)?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));}}
 document.querySelectorAll('[data-nav],[data-goto]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.nav||b.dataset.goto,b.dataset.anchor)));
 ['coast','canyon','bend'].forEach(k=>$('hero-photos').append(photo(k,true)));
 const sources=[...Object.values(trip.photos)];$('source-text').textContent=trip.source;$('lion-link').href=trip.sourceUrl;
@@ -113,6 +113,34 @@ $('sale-tax').addEventListener('input',()=>{$('sale-place').value='custom';refre
 ['sale-price','sale-first','sale-extra','fx-rate'].forEach(id=>$(id).addEventListener('input',refreshSale));$('fx-refresh').addEventListener('click',()=>{setTimeout(refreshSale,300);});
 refreshSale();
 for(const [where,en,zh,phrase,translation,url] of trip.foodGuide||[]){const item=node('article','visit-item');item.append(node('small','eyebrow',where),node('h3','food-title',en+'｜'+zh),node('p','',phrase),node('p','fine',translation));if(url)item.append(external('菜單／介紹 ↗',url,'story-link'));$('food-items').append(item);}
-// 離線狀態以目前版本實際 Cache Storage 完整驗證為準。
-async function offlineReady(){const box=$('offline-status');if(!('serviceWorker' in navigator)||!('caches' in window)){box.textContent='此瀏覽器不支援離線快取。';return;}try{await navigator.serviceWorker.register('./sw.js');const registration=await navigator.serviceWorker.ready;const version='usa-travel-v152';const required=['./','./index.html','./styles.css','./app.js','./itinerary.js','./manifest.webmanifest','./assets/app-icon.svg',...Object.values(trip.photos).map(p=>'./'+p.src)];if(!(await caches.has(version))){box.textContent='新版本離線資料尚未完成，請在連網時重新開啟網站。';return;}const cache=await caches.open(version);const found=await Promise.all(required.map(p=>cache.match(new URL(p,location.href).href)));box.textContent=found.every(Boolean)?'離線快取完成：可在無網路時瀏覽本站資料。':'離線資料未完整，請保持連網並重新開啟網站。';if(registration.waiting)box.textContent+=' 有新版本待啟用，關閉本站所有頁籤再重新開啟。';}catch{box.textContent='離線快取尚未成功，請在連網時重新開啟。';}}
-offlineReady().finally(()=>{$('home-offline').textContent=$('offline-status').textContent;});
+// V1.5.3：美西專屬離線管理，不清除 localStorage 或其他網站的快取。
+const SITE_VERSION='V1.5.3';
+const SITE_CACHE='cr-usa-travel:offline:v153';
+const SITE_SCOPE=new URL('./',location.href).href;
+const SITE_FILES=['./','./index.html','./styles.css','./app.js','./itinerary.js','./manifest.webmanifest','./assets/app-icon.svg',...Object.values(trip.photos).map(p=>'./'+p.src)];
+let updateBusy=false;
+function deadline(p,ms,message){let timer;return Promise.race([p,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error(message)),ms);})]).finally(()=>clearTimeout(timer));}
+function cacheStatus(text){$('site-cache-status').textContent=text;$('offline-status').textContent=text;$('home-offline').textContent=text;}
+function updateMessage(text){$('site-update-message').textContent=text;}
+async function siteRegistration(){const sw=navigator.serviceWorker;let reg=await sw.getRegistration(SITE_SCOPE);if(reg?.scope!==SITE_SCOPE)reg=null;if(!reg){reg=await sw.register('./sw.js',{scope:'./',updateViaCache:'none'});}if(reg.scope!==SITE_SCOPE)throw Error('網站離線範圍不符');return reg;}
+function supportedOffline(){return 'serviceWorker' in navigator&&'caches' in window;}
+async function inspectOffline(){if(!supportedOffline()){cacheStatus('此瀏覽器不支援離線快取');return false;}try{if(!await caches.has(SITE_CACHE)){cacheStatus('離線資料尚未完成');return false;}const cache=await caches.open(SITE_CACHE);const found=await Promise.all(SITE_FILES.map(p=>cache.match(new URL(p,SITE_SCOPE).href)));const complete=found.every(Boolean);cacheStatus(complete?'離線快取完成':'離線資料未完整');return complete;}catch{cacheStatus('無法檢查離線資料');return false;}}
+function waitInstalled(worker){if(!worker)return Promise.resolve();return deadline(new Promise((resolve,reject)=>{const done=()=>{if(['installed','activating','activated'].includes(worker.state)){worker.removeEventListener('statechange',done);resolve();}else if(worker.state==='redundant'){worker.removeEventListener('statechange',done);reject(Error('新版下載失敗'));}};worker.addEventListener('statechange',done);done();}),45000,'下載尚未完成，請保持連網再檢查');}
+function workerRequest(worker,type){if(!worker)return Promise.reject(Error('離線服務尚未啟用'));let channel;return deadline(new Promise((resolve,reject)=>{channel=new MessageChannel();channel.port1.onmessage=e=>{const data=e.data||{};data.ok?resolve(data):reject(Error(data.error||'離線更新失敗'));};worker.postMessage({type},[channel.port2]);}),45000,'離線服務未回應，請重新開啟網站再試').finally(()=>channel?.port1.close());}
+async function activateWaiting(reg){if(!reg.waiting)return false;const waiting=reg.waiting;updateMessage('新版已下載，正在啟用…');const changed=new Promise((resolve)=>{const cb=()=>{if(navigator.serviceWorker.controller){navigator.serviceWorker.removeEventListener('controllerchange',cb);resolve();}};navigator.serviceWorker.addEventListener('controllerchange',cb);});waiting.postMessage({type:'ACTIVATE_UPDATE'});await deadline(changed,15000,'新版已下載，請關閉本站所有頁籤後重新開啟');location.reload();return true;}
+async function manageUpdate(rebuild){if(updateBusy)return;if(!navigator.onLine){updateMessage('目前離線，請連網後再操作。');return;}if(!supportedOffline()){updateMessage('此瀏覽器不支援離線更新。');return;}if(rebuild&&!confirm('重新下載美西網站的離線資料？已保存的清單、匯率及其他網站資料不會刪除。'))return;
+ updateBusy=true;$('site-check-update').disabled=true;$('site-rebuild-cache').disabled=true;
+ try{const reg=await siteRegistration();updateMessage('正在檢查網站版本…');await deadline(reg.update(),20000,'無法完成版本檢查，請稍後再試');if(reg.installing)await waitInstalled(reg.installing);if(await activateWaiting(reg))return;
+ const active=reg.active||navigator.serviceWorker.controller;if(!active)throw Error('離線服務尚未啟用，請重新開啟網站');
+ const info=await workerRequest(active,'GET_VERSION');if(info.version!==SITE_VERSION){updateMessage('新版已啟用，重新載入網站…');location.reload();return;}
+ if(rebuild){updateMessage('正在重新下載本站資料…');await workerRequest(active,'REBUILD_OFFLINE');}
+ let ready=await inspectOffline();if(!ready&&!rebuild){updateMessage('目前版本離線資料不完整，正在補齊…');await workerRequest(active,'REBUILD_OFFLINE');ready=await inspectOffline();}
+ updateMessage(ready?(rebuild?'重新下載完成；行前清單與匯率已保留。':'目前已是最新版本，離線資料完整。'):'離線資料未完整，請保持連網再試。');
+ }catch(e){updateMessage((e.message||'更新未完成')+'。不會清除行前清單或匯率。');await inspectOffline();}finally{updateBusy=false;$('site-check-update').disabled=false;$('site-rebuild-cache').disabled=false;}
+}
+$('site-current-version').textContent=SITE_VERSION;$('site-version-label').textContent=SITE_VERSION;
+$('site-update-open').addEventListener('click',()=>{$('site-update-dialog').showModal();inspectOffline();});
+$('site-check-update').addEventListener('click',()=>manageUpdate(false));
+$('site-rebuild-cache').addEventListener('click',()=>manageUpdate(true));
+async function offlineReady(){if(!supportedOffline()){cacheStatus('此瀏覽器不支援離線快取');return;}try{const reg=await siteRegistration();await inspectOffline();const observe=w=>{if(w)w.addEventListener('statechange',()=>{inspectOffline();if(w.state==='installed'&&reg.waiting&&!updateBusy)updateMessage('有新版本待啟用，請點選「檢查並更新網站」。');});};observe(reg.installing);reg.addEventListener('updatefound',()=>observe(reg.installing));navigator.serviceWorker.addEventListener('controllerchange',()=>inspectOffline());if(navigator.onLine){reg.update().catch(()=>{});} }catch{await inspectOffline();}}
+offlineReady();

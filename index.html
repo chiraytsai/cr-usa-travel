@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="./styles.css"><script defer src="./itinerary.js"></script><script defer src="./app.js"></script>
 </head>
 <body>
-<div class="shell"><header class="masthead"><div class="brand"><span class="sun">☀</span><span>AMERICAN WEST <strong>2027</strong></span></div><span class="top-tag">COAST TO CANYON</span></header>
+<div class="shell"><header class="masthead"><div class="brand"><span class="sun">☀</span><span>AMERICAN WEST <strong>2027</strong></span></div><span class="top-tag" id="masthead-tag" hidden>COAST TO CANYON</span><button id="site-update-open" class="version-button" type="button" aria-haspopup="dialog" aria-label="網站版本及離線更新"><span aria-hidden="true">↻</span><span id="site-version-label">V1.5.3</span></button></header>
 <main>
 <section id="view-home" class="view" aria-labelledby="home-title">
 <div class="hero"><div class="hero-photo-grid" id="hero-photos"></div><div class="hero-copy"><div class="eyebrow">CALIFORNIA · NEVADA · ARIZONA</div><h1 id="home-title">美西・壯闊之旅</h1><p class="hero-sub">從加州海岸到紅岩峽谷</p><p class="hero-date">2027.02.04 — 02.13　／　十日探索</p></div></div>
@@ -50,6 +50,7 @@
 <article class="card"><h2>來源及照片授權</h2><p id="source-text"></p><a class="action" id="lion-link" target="_blank" rel="noopener">雄獅旅遊原行程 ↗</a><div id="credits"></div><p class="fine">實景照片為公有領域典藏，LOC 照片依典藏館要求保留署名；另有三張 AI 生成示意圖，並非景點實拍，圖說均個別標示。七彩巨石景點卡片採莫哈維沙漠實景作為區域地景參考，並非藝術作品照片；好萊塢標誌同為區域地景參考，不代表額外停靠。全部圖片均已壓縮並存於本站；外部來源連結僅供查核。</p></article>
 <article class="card" id="offline-guide"><small class="eyebrow">OFFLINE TRAVEL</small><h2>離線旅遊手冊</h2><p id="offline-status" role="status" aria-live="polite">正在檢查離線快取…</p><p>首次連網開啟且顯示快取完成後，可離線瀏覽十天行程、全部站內圖片、歷史故事、英文句型及購物資料。清單與手動換算仍可使用。</p><p class="fine">iPhone：Safari 分享 → 加入主畫面；其他手機依瀏覽器的安裝選項。即時匯率、天氣、翻譯與 Google Maps 仍需網路。瀏覽器清除網站資料或系統回收儲存空間後，須重新連網快取。</p></article>
 </section>
+<dialog id="site-update-dialog" class="update-dialog" aria-labelledby="site-update-title"><form method="dialog"><button class="close" aria-label="關閉">×</button></form><small class="eyebrow">WEBSITE UPDATE</small><h2 id="site-update-title">網站版本與離線更新</h2><div class="update-meta"><span>目前網站版本</span><b id="site-current-version">V1.5.3</b></div><div class="update-meta"><span>離線快取狀態</span><b id="site-cache-status">檢查中…</b></div><button id="site-check-update" class="primary update-action" type="button">↻ 檢查並更新網站</button><button id="site-rebuild-cache" class="action update-action" type="button">清除舊快取並重新下載</button><p id="site-update-message" class="fine" role="status" aria-live="polite">請在連網時操作。下載成功後才替換舊快取，保留行前清單、匯率及北海道網站資料。</p></dialog>
 <dialog id="phrase-dialog" aria-labelledby="phrase-en"><form method="dialog"><button class="close" aria-label="關閉">×</button></form><small class="eyebrow">SHOW THIS PHRASE</small><strong id="phrase-en"></strong><p id="phrase-zh"></p><button class="primary" id="phrase-copy" type="button">複製英文</button><p class="fine" id="copy-status" role="status"></p></dialog>
 </main>
 <footer>AMERICAN WEST 2027 · 家庭自用旅遊手冊 · 非雄獅官方網站</footer>
