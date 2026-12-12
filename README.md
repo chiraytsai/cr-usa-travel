@@ -35,8 +35,8 @@
 - 景點卡片新增必拍點、購物品牌、餐飲點心與環球影城設施參考，依景點適用性呈現。
 - 資訊頁新增 8 個購物據點，附具名參考起點、估算距離、官方網站及 Google Maps 路線；候選飯店未確認，額外購物不是團體安排，須遵守集合與自由活動規定。
 
-## V1.2 圖片本機化（匯入準備階段）
+## V1.2 圖片本機化
 
-目的：所有正式圖片存放於 `assets/images/`，使用 WebP、單張目標不超過 150 KiB，首頁優先載入、其他圖片延遲載入。來源與檔名集中於 `scripts/photo_sources.json`；候選照片須確認畫面無人物及地點正確，才加入行程。來源連結只作查核，不是正式圖片讀取位置。
+已匯入 6 張經目視檢查無可見人物的實景 WebP，共 686688 bytes。全站使用 assets/images/ 相對路徑；首頁 eager 載入、金門大橋高優先，其他行程 lazy loading，重複照片共用快取。來源：NPS 公有領域及 LOC Carol M. Highsmith 公有領域典藏（保留典藏館指定署名），詳細資料見 import-report.json 與資訊頁。D3 孤柏未成功匯入，暫不顯示不相符照片；D4、D7 莫哈維及 D8 好萊塢標誌為沿線區域風景，不表示額外安排。未使用外部圖片即時讀取，未做實際速度量測。
 
-已建立 `scripts/import_photos.py`，可在安裝 Pillow 後執行；可選用 `--from-dir` 匯入已下載且原始檔名與清單一致的照片。GitHub Actions 的 `Import local travel photos` 僅供手動執行；它只提交圖片資產，不自行切換網站路徑。首次執行遇 Wikimedia HTTP 429，未寫入圖片。為避免破圖，現有網站路徑尚未改動，待取得並驗證全部必要照片後再切換。
+圖片匯入工具 scripts/import_photos.py、scripts/photo_sources.json 保留供維護，GitHub Actions 可一次性匯入。原先 Wikimedia HTTP 429，改用官方典藏。後續更新圖片須先人工檢視、核對授權及檔名再替換。
