@@ -4,10 +4,10 @@ const $=id=>document.getElementById(id);
 function node(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
 function external(label,url,cls='action'){const a=node('a',cls,label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;}
 function map(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+', USA');}
-function photo(id){const p=trip.photos[id];const figure=node('figure','photo-tile');if(!p)return figure;const img=node('img');img.alt=p.name;img.src=p.src;img.loading='lazy';img.addEventListener('error',()=>{img.hidden=true;});figure.append(img,node('figcaption','',p.name));return figure;}
+function photo(id,priority=false){const p=trip.photos[id];const figure=node('figure','photo-tile');if(!p)return figure;const img=node('img');img.alt=p.name;img.loading=priority?'eager':'lazy';img.decoding='async';if(priority)img.fetchPriority=id==='coast'?'high':'auto';if(p.width&&p.height){img.width=p.width;img.height=p.height;}img.addEventListener('error',()=>{img.hidden=true;});img.src=p.src;figure.append(img,node('figcaption','',p.name));return figure;}
 function showView(view,anchor){const ids=['home','itinerary','tools','checklist','info'];if(!ids.includes(view))return;ids.forEach(v=>{$('view-'+v).hidden=v!==view;const b=document.querySelector('[data-nav="'+v+'"]');if(v===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});window.scrollTo({top:0,behavior:'auto'});if(anchor){requestAnimationFrame(()=>$(anchor)?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));}}
 document.querySelectorAll('[data-nav],[data-goto]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.nav||b.dataset.goto,b.dataset.anchor)));
-['coast','canyon','bend'].forEach(k=>$('hero-photos').append(photo(k)));
+['coast','canyon','bend'].forEach(k=>$('hero-photos').append(photo(k,true)));
 const sources=[...Object.values(trip.photos)];$('source-text').textContent=trip.source;$('lion-link').href=trip.sourceUrl;
 sources.forEach(p=>{const d=node('div','credit');d.append(external(p.name+'：'+p.author+'（'+p.license+'）',p.page,'credit-link'),node('span','',' · '),external('授權條款',p.licenseUrl||'https://creativecommons.org/publicdomain/zero/1.0/','credit-link'));$('credits').append(d);});
 // 行程使用旅行社日次及所在區域的時間邊界，不假設每日實際集合時間。
