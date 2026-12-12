@@ -1,0 +1,384 @@
+/* 行程資料與延伸知識分開；歷史內容非旅行社安排。 */
+window.TRIP = {
+  "days": [
+    {
+      "day": 1,
+      "date": "2027-02-04",
+      "title": "桃園 → 舊金山",
+      "region": "台灣 → 加州",
+      "zone": "America/Los_Angeles",
+      "route": "桃園機場 → 舊金山機場",
+      "meals": [
+        "未列",
+        "未列",
+        "未列"
+      ],
+      "hotel": "Courtyard、Hilton Garden Inn、Marriott、Embassy 或同級",
+      "stops": [
+        "sfo"
+      ],
+      "note": "參考航班 23:45 桃園起飛、18:45 同日抵達舊金山，均為當地時間。",
+      "image": "coast"
+    },
+    {
+      "day": 2,
+      "date": "2027-02-05",
+      "title": "舊金山・海灣城市",
+      "region": "加州",
+      "zone": "America/Los_Angeles",
+      "route": "藝術宮 → 金門大橋 → 漁人碼頭 → 索薩利托遊船 → 九曲花街",
+      "meals": [
+        "飯店早餐",
+        "美式風味餐",
+        "中式七菜一湯"
+      ],
+      "hotel": "Courtyard、Hilton Garden Inn、Marriott、Embassy 或同級",
+      "stops": [
+        "palace",
+        "bridge",
+        "wharf",
+        "ferry",
+        "lombard"
+      ],
+      "note": "遊船是否登岸未載明，以領隊通知為準。",
+      "image": "coast"
+    },
+    {
+      "day": 3,
+      "date": "2027-02-06",
+      "title": "17 哩海岸・卡梅爾",
+      "region": "加州",
+      "zone": "America/Los_Angeles",
+      "route": "舊金山 → 145 km → 17 哩海岸、卡梅爾 → 260 km → 佛雷斯諾",
+      "meals": [
+        "飯店早餐",
+        "自理",
+        "百匯自助餐"
+      ],
+      "hotel": "Piccadilly、Holiday Inn、Best Western、Fairfield Inn、Hampton Inn 或同級",
+      "stops": [
+        "seventeen",
+        "carmel"
+      ],
+      "note": "若 17 哩海岸封閉或禁止通行，改為蒙特雷罐頭城。",
+      "image": "coast"
+    },
+    {
+      "day": 4,
+      "date": "2027-02-07",
+      "title": "沙漠公路・七彩巨石",
+      "region": "加州 → 內華達州",
+      "zone": "America/Los_Angeles",
+      "route": "佛雷斯諾 → 380 km → 巴斯托 → 拉斯維加斯",
+      "meals": [
+        "飯店早餐",
+        "In-N-Out 美式漢堡餐",
+        "港式七菜一湯"
+      ],
+      "hotel": "五星 Fontainebleau Las Vegas 或同級",
+      "stops": [
+        "barstow",
+        "magic"
+      ],
+      "note": "巴斯托購物約 1.5 小時；拉斯維加斯夜遊、表演為另行安排的自費選項。",
+      "image": ""
+    },
+    {
+      "day": 5,
+      "date": "2027-02-08",
+      "title": "大峽谷國家公園",
+      "region": "內華達州 → 亞利桑那州",
+      "zone": "America/Phoenix",
+      "route": "拉斯維加斯 → 450 km → 大峽谷國家公園 → 213 km → 佩姬鎮",
+      "meals": [
+        "中式餐盒",
+        "自理",
+        "美式牛排餐"
+      ],
+      "hotel": "Best Western、Holiday Inn、Lake Powell Resort、Courtyard 或同級",
+      "stops": [
+        "grand"
+      ],
+      "note": "冬季可能積雪結冰；遵守園方指引。旅行社另列自費空中觀景活動，不屬團費包含行程。",
+      "image": "canyon"
+    },
+    {
+      "day": 6,
+      "date": "2027-02-09",
+      "title": "X 羚羊峽谷・馬蹄灣",
+      "region": "亞利桑那州 → 內華達州",
+      "zone": "America/Los_Angeles",
+      "route": "佩姬鎮 → 7 km → X 羚羊峽谷 → 馬蹄灣 → 格蘭威爾水壩 → 440 km → 拉斯維加斯",
+      "meals": [
+        "飯店早餐",
+        "中式自助餐",
+        "義大利家庭風味餐"
+      ],
+      "hotel": "五星 Fontainebleau Las Vegas 或同級",
+      "stops": [
+        "canyonx",
+        "horseshoe",
+        "dam"
+      ],
+      "note": "羚羊峽谷入場時段未指定，順序可能調整。X 峽谷無法安排時改上或下羚羊峽谷，三者均關閉時依旅行社條款每人退 USD 50。兒童接駁座椅規範請事先確認。",
+      "image": "bend"
+    },
+    {
+      "day": 7,
+      "date": "2027-02-10",
+      "title": "拉斯維加斯 → 洛杉磯",
+      "region": "內華達州 → 加州",
+      "zone": "America/Los_Angeles",
+      "route": "拉斯維加斯 North Premium Outlets → 435 km → 洛杉磯",
+      "meals": [
+        "中式餐盒",
+        "自理",
+        "韓式豆腐煲＋鐵板燒"
+      ],
+      "hotel": "Holiday Inn、Fairfield Inn、Best Western、Pacific Stay 或同級",
+      "stops": [
+        "north"
+      ],
+      "note": "名牌大賣場預計停留 2～3 小時。",
+      "image": ""
+    },
+    {
+      "day": 8,
+      "date": "2027-02-11",
+      "title": "好萊塢・環球影城",
+      "region": "加州",
+      "zone": "America/Los_Angeles",
+      "route": "星光大道 → 中國戲院、杜比劇院 → 環球影城 → 洛杉磯機場",
+      "meals": [
+        "飯店早餐",
+        "自理",
+        "自理"
+      ],
+      "hotel": "夜宿機上",
+      "stops": [
+        "walk",
+        "chinese",
+        "dolby",
+        "universal"
+      ],
+      "note": "環球影城預計 11:00–17:00，依路況及領隊調整。放棄門票或變更快速通關須於出發前 30 天向旅行社確認；旅行社列提前放棄可退 NT$3,000，出發後臨時放棄不退。回程參考起飛 22:40。",
+      "image": ""
+    },
+    {
+      "day": 9,
+      "date": "2027-02-12",
+      "title": "跨越國際換日線",
+      "region": "飛行途中",
+      "zone": "Asia/Taipei",
+      "route": "洛杉磯 → 桃園（飛行途中）",
+      "meals": [
+        "依機上安排",
+        "依機上安排",
+        "依機上安排"
+      ],
+      "hotel": "機上",
+      "stops": [],
+      "note": "前一晚從洛杉磯起飛，今日在機上；依旅行社日次呈現。",
+      "image": ""
+    },
+    {
+      "day": 10,
+      "date": "2027-02-13",
+      "title": "抵達桃園・旅程回顧",
+      "region": "台灣",
+      "zone": "Asia/Taipei",
+      "route": "抵達桃園機場",
+      "meals": [
+        "未列",
+        "未列",
+        "未列"
+      ],
+      "hotel": "—",
+      "stops": [],
+      "note": "參考抵達 05:20（台灣時間）；以正式航班通知為準。",
+      "image": ""
+    }
+  ],
+  "stops": {
+    "sfo": [
+      "舊金山機場",
+      "San Francisco International Airport",
+      "交通",
+      "跨太平洋抵達北加州。",
+      "舊金山在十九世紀淘金熱及移民潮中迅速發展，逐漸成為太平洋貿易的樞紐。航空運輸延續了港口與鐵路時代的對外交通角色。",
+      "https://www.flysfo.com/"
+    ],
+    "palace": [
+      "藝術宮",
+      "Palace of Fine Arts, San Francisco",
+      "下車參觀",
+      "欣賞古典柱廊、圓頂與湖面。",
+      "1915 年巴拿馬太平洋萬國博覽會向世界展現舊金山在 1906 年地震後的復甦。藝術宮以古典建築語彙構成展覽空間，因市民珍惜而得以保存及重建。觀察圓頂、柱廊與水面倒影，便能理解博覽會如何運用建築創造城市形象。它不是古羅馬遺跡，而是二十世紀美國對古典美學的詮釋。",
+      "https://sfrecpark.org/917/Palace-of-Fine-Arts"
+    ],
+    "bridge": [
+      "金門大橋",
+      "Golden Gate Bridge, San Francisco",
+      "下車參觀",
+      "從海峽觀景地點欣賞橋塔、主纜與海灣。",
+      "1937 年通車的金門大橋是大蕭條年代大型公共工程的象徵。橋跨越金門海峽，將舊金山與北側馬林郡連結。4,200 英尺的主跨在落成時創下世界紀錄。橋塔、主纜、吊索與橋面協同分配荷重，克服強風與海洋環境；橘紅色也與海霧、海水形成醒目的對比。從工程史角度看，橋梁縮短交通距離，同時深刻改變灣區生活與城市發展。",
+      "https://www.goldengate.org/bridge/history-research/statistics-data/faqs/",
+      "coast"
+    ],
+    "wharf": [
+      "漁人碼頭",
+      "Fisherman's Wharf, San Francisco",
+      "下車參觀",
+      "海港街區與海鮮文化。",
+      "舊金山漁業與義大利移民社群密切相關。早期碼頭以漁獲、運輸及交易為主，後來逐漸轉型為觀光區。海鮮料理和港口建築呈現移民、地方產業與城市觀光之間的關係。",
+      "https://www.sftravel.com/neighborhoods/fishermans-wharf"
+    ],
+    "ferry": [
+      "索薩利托遊船",
+      "Fisherman's Wharf, San Francisco",
+      "特別安排",
+      "從水面欣賞海灣及金門大橋，是否登岸未確認。",
+      "海灣渡輪在跨灣大橋興建以前是重要公共交通。由海面看舊金山，可以理解金門海峽為何長期具有航運價值。索薩利托位於馬林郡沿岸，港灣與山坡聚落形成不同於舊金山市中心的景觀。",
+      "https://www.sftravel.com/"
+    ],
+    "lombard": [
+      "九曲花街",
+      "Lombard Street, San Francisco",
+      "下車參觀",
+      "欣賞彎曲街道及植栽，遵守人行區規範。",
+      "舊金山丘陵地形使道路規劃面對陡坡挑戰。倫巴底街的一段道路設計成八個彎曲轉折，以降低行車坡度，後來成為城市地標。這不是整條街都彎曲，而是地形與交通工程共同產生的特殊街景。",
+      "https://www.sftravel.com/"
+    ],
+    "seventeen": [
+      "17 哩海岸",
+      "17-Mile Drive, Pebble Beach, California",
+      "下車參觀",
+      "鳥岩、圓石灘與孤柏為行程介紹的代表景觀；停靠依領隊安排。",
+      "這條景觀道路於 1881 年開始接待遊客，早期甚至以馬車遊覽。蒙特雷半島的岩岸、浪蝕地形與耐風植物呈現太平洋沿岸環境的特色。孤柏成為地方象徵，也提醒旅客自然地景與私人土地管理、觀光經濟之間存在長期關係。若封閉，旅行社安排蒙特雷罐頭城替代。",
+      "https://www.pebblebeach.com/17-mile-drive/"
+    ],
+    "carmel": [
+      "卡梅爾小鎮",
+      "Carmel-by-the-Sea, California",
+      "下車參觀",
+      "藝術小鎮、特色街道與海岸文化。",
+      "卡梅爾在二十世紀初以藝術家、作家社群聞名。與台灣頗有淵源的畫家張大千曾居住在卡梅爾及圓石灘，旅居期間也是其藝術發展的重要階段。旅行社提到他為居所命名『可以居』。這段故事可從跨國藝術交流的角度理解，不代表行程包含私人故居參觀。",
+      "https://exhibitions.asianart.org/exhibitions/chang-dai-chien-painting-from-heart-to-hand/"
+    ],
+    "barstow": [
+      "巴斯托名牌大賣場",
+      "Outlets at Barstow, California",
+      "入內參觀",
+      "停留約 1.5 小時。",
+      "巴斯托位在莫哈維沙漠的重要交通走廊，西部鐵路與公路發展帶動了沿線城鎮。今日的購物中心與餐飲服務延續公路旅行所形成的商業需求。沿途亦可觀察加州中央谷地轉變為乾燥內陸地貌的過程。",
+      "https://www.barstowca.org/"
+    ],
+    "magic": [
+      "七彩巨石",
+      "Seven Magic Mountains, Nevada",
+      "下車參觀",
+      "沙漠中的戶外公共藝術。",
+      "瑞士藝術家 Ugo Rondinone 以鮮豔彩色巨石堆疊出大型作品，將人工色彩置於自然沙漠中。它並非古代遺址，而是現代藝術對人類活動、自然地景與都市邊界的詮釋。觀賞時請留在指定區域，勿攀爬。",
+      "https://sevenmagicmountains.com/"
+    ],
+    "grand": [
+      "大峽谷國家公園",
+      "Grand Canyon National Park South Rim, Arizona",
+      "下車參觀",
+      "欣賞深切峽谷、水平岩層與科羅拉多高原；觀景地點依行程。",
+      "大峽谷是閱讀地球深時間的天然剖面。美國國家公園管理局指出，最古老的基底岩約有 18.4 億年歷史，但主要峽谷的切割發生在最近約 500～600 萬年；岩石形成時間並不等於峽谷形成年代。沉積岩層保存古海洋、河流與沙漠環境的證據，後續高原隆升、河流下切及風化共同塑造今日地貌。1919 年設立國家公園，1979 年列入世界遺產。多個原住民族與此地有長久而深刻的文化關聯，不能將其歷史只理解成近代探險和國家公園的成立。冬季請依園方指引留在安全觀景區。",
+      "https://www.nps.gov/grca/learn/nature/grca-geology.htm",
+      "canyon"
+    ],
+    "canyonx": [
+      "X 羚羊峽谷",
+      "Antelope Canyon X, Page, Arizona",
+      "安排參觀",
+      "旅行社安排 Canyon X，而非保證上、下羚羊峽谷。",
+      "狹縫峽谷由水流長期侵蝕砂岩形成，洪水與泥沙是雕刻岩壁的重要力量。岩石的色彩與曲面受礦物、風化、光線角度影響。這裡位於納瓦荷族土地，原住民族的治理、文化及導覽規範是認識景點的重要一環。不是所有時段都有光束，且行程順序可能因預約而改變。依旅行社資料，禁止攜帶包包、自拍桿、腳架、嬰兒車、無人機及寵物；遵守現場規則。",
+      "https://discovernavajo.com/"
+    ],
+    "horseshoe": [
+      "馬蹄灣",
+      "Horseshoe Bend, Page, Arizona",
+      "下車參觀",
+      "科羅拉多河的馬蹄形曲流地貌。",
+      "河流在地形與地質作用下形成彎曲河道，隨高原環境演變而向下侵蝕，留下嵌入岩層的深切曲流。馬蹄灣屬格蘭峽谷國家休憩區，從觀景區可理解河流如何塑造岩石地貌。它並非大峽谷國家公園本身。請留在安全區，不靠近未防護崖緣。",
+      "https://www.nps.gov/glca/planyourvisit/horseshoe-bend.htm",
+      "bend"
+    ],
+    "dam": [
+      "格蘭威爾水壩（Glen Canyon Dam）",
+      "Glen Canyon Dam, Page, Arizona",
+      "行程列名・方式未載明",
+      "行程路線提到水壩，未列詳細參觀方式。",
+      "1956 年美國國會通過科羅拉多河蓄水計畫相關法案，格蘭峽谷水壩於 1956 至 1966 年間興建，形成鮑威爾湖。其蓄水及水力發電具有區域性功能，但也改變下游流量與泥沙輸送，並牽涉生態及文化地景。將它和馬蹄灣、大峽谷一同理解，便能看見同一條河流中自然地質與現代水資源管理的不同層次。",
+      "https://www.usbr.gov/uc/rm/crsp/gc/"
+    ],
+    "north": [
+      "拉斯維加斯 North Premium Outlets",
+      "Las Vegas North Premium Outlets, Nevada",
+      "入內參觀",
+      "停留約 2～3 小時。",
+      "拉斯維加斯位在乾燥內陸，二十世紀鐵路、交通與城市建設促進發展。大型商業設施反映現代旅遊及服務產業的集中。本站不提供消費紀錄、購物追蹤或博弈資訊。",
+      "https://www.lasvegasnevada.gov/"
+    ],
+    "walk": [
+      "好萊塢星光大道",
+      "Hollywood Walk of Fame, Los Angeles",
+      "下車參觀",
+      "觀察嵌在街道上的星形紀念標記。",
+      "星光大道以公共街道上的星形標記紀念娛樂產業的工作者。它反映電影、電視、音樂及其他娛樂領域在洛杉磯形成的文化產業聚落，也提醒人們電影製作並非只有演員，而是集體創作成果。",
+      "https://walkoffame.com/"
+    ],
+    "chinese": [
+      "中國戲院",
+      "TCL Chinese Theatre, Hollywood",
+      "下車參觀",
+      "欣賞歷史電影院外觀及名人手足印。",
+      "1927 年開幕的中國戲院見證好萊塢電影工業成熟的年代。其以異國風格裝飾打造獨特觀影體驗；入口的名人手印、腳印則成為電影宣傳、明星文化及城市觀光相互結合的象徵。團體安排為下車參觀，不等同於入內觀影。",
+      "https://www.tclchinesetheatres.com/"
+    ],
+    "dolby": [
+      "杜比劇院",
+      "Dolby Theatre, Hollywood",
+      "下車參觀",
+      "認識奧斯卡頒獎場地；未含劇院內部導覽。",
+      "杜比劇院與奧斯卡典禮的關聯，使它成為當代電影產業的重要地標。頒獎典禮不僅象徵明星文化，也反映電影產業的專業分工與技術進展。從這裡到中國戲院，可對照不同時代的好萊塢文化。",
+      "https://dolbytheatre.com/"
+    ],
+    "universal": [
+      "好萊塢環球影城",
+      "Universal Studios Hollywood, California",
+      "入內參觀",
+      "預計 11:00–17:00；實際以領隊與園方安排為準。",
+      "環球影城結合影視製作與主題遊樂園。攝影棚、外景場地與聲光技術展現電影如何透過布景、視覺特效及敘事形成觀眾體驗。2023 年開幕的超級任天堂世界呈現影視娛樂與電玩文化的跨媒體發展。設施是否開放與實際可體驗項目，以園方公告及當日時間為準。",
+      "https://www.universalstudioshollywood.com/web/en/us/things-to-do/rides-and-attractions/the-world-famous-studio-tour"
+    ]
+  },
+  "photos": {
+    "coast": {
+      "name": "金門大橋",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Golden_Gate_Bridge_in_San_Franciso%2C_California.jpg/1024px-Golden_Gate_Bridge_in_San_Franciso%2C_California.jpg",
+      "author": "Gs970",
+      "license": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_in_San_Franciso,_California.jpg"
+    },
+    "canyon": {
+      "name": "大峽谷南緣",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Grand_Canyon_view_South_Rim.jpg",
+      "author": "Ron Clausen",
+      "license": "CC0",
+      "page": "https://commons.wikimedia.org/wiki/File:Grand_Canyon_view_South_Rim.jpg"
+    },
+    "bend": {
+      "name": "馬蹄灣",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Horseshoe_Bend_Arizona_dllu.jpg/1024px-Horseshoe_Bend_Arizona_dllu.jpg",
+      "author": "Dllu",
+      "license": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Horseshoe_Bend_Arizona_dllu.jpg"
+    }
+  },
+  "source": "雄獅旅遊團號 27AB204CIA-T，2026/12/09 更新，20 頁展開版 PDF，頁 2、11–20",
+  "sourceUrl": "https://travel.liontravel.com/detail?NormGroupID=571e16cc-9021-4307-add6-acd33a9a2199&GroupID=27AB204CIA-T&TourSource=Lion&Platform=APP"
+};
