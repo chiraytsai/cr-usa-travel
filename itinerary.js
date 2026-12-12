@@ -61,7 +61,7 @@ window.TRIP = {
         "carmel"
       ],
       "note": "若 17 哩海岸封閉或禁止通行，改為蒙特雷罐頭城。",
-      "image": "coast"
+      "image": ""
     },
     {
       "day": 4,
@@ -81,7 +81,7 @@ window.TRIP = {
         "magic"
       ],
       "note": "巴斯托購物約 1.5 小時；拉斯維加斯夜遊、表演為另行安排的自費選項。",
-      "image": ""
+      "image": "mojave"
     },
     {
       "day": 5,
@@ -140,7 +140,7 @@ window.TRIP = {
         "north"
       ],
       "note": "名牌大賣場預計停留 2～3 小時。",
-      "image": ""
+      "image": "mojave"
     },
     {
       "day": 8,
@@ -162,7 +162,7 @@ window.TRIP = {
         "universal"
       ],
       "note": "環球影城預計 11:00–17:00，依路況及領隊調整。放棄門票或變更快速通關須於出發前 30 天向旅行社確認；旅行社列提前放棄可退 NT$3,000，出發後臨時放棄不退。回程參考起飛 22:40。",
-      "image": ""
+      "image": "hollywood"
     },
     {
       "day": 9,
@@ -214,7 +214,8 @@ window.TRIP = {
       "下車參觀",
       "欣賞古典柱廊、圓頂與湖面。",
       "1915 年巴拿馬太平洋萬國博覽會向世界展現舊金山在 1906 年地震後的復甦。藝術宮以古典建築語彙構成展覽空間，因市民珍惜而得以保存及重建。觀察圓頂、柱廊與水面倒影，便能理解博覽會如何運用建築創造城市形象。它不是古羅馬遺跡，而是二十世紀美國對古典美學的詮釋。",
-      "https://sfrecpark.org/917/Palace-of-Fine-Arts"
+      "https://sfrecpark.org/917/Palace-of-Fine-Arts",
+      "palace"
     ],
     "bridge": [
       "金門大橋",
@@ -359,27 +360,63 @@ window.TRIP = {
   "photos": {
     "coast": {
       "name": "金門大橋",
-      "src": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Golden_gate_bridge_in_San_Francisco.jpg",
-      "author": "Jon Sullivan",
-      "license": "公有領域",
-      "page": "https://commons.wikimedia.org/wiki/File:Golden_gate_bridge_in_San_Francisco.jpg",
-      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+      "src": "assets/images/coast.webp",
+      "author": "The Library of Congress, Carol M. Highsmith Archive",
+      "license": "公有領域（依典藏館要求保留來源署名）",
+      "page": "https://www.loc.gov/item/2011636129/",
+      "licenseUrl": "https://www.loc.gov/item/00650024/",
+      "width": 1200,
+      "height": 934
     },
     "canyon": {
-      "name": "大峽谷南緣",
-      "src": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Grand_Canyon_view_South_Rim.jpg",
-      "author": "Ron Clausen",
-      "license": "CC0",
-      "page": "https://commons.wikimedia.org/wiki/File:Grand_Canyon_view_South_Rim.jpg",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      "name": "大峽谷南緣・Moran Point",
+      "src": "assets/images/canyon.webp",
+      "author": "U.S. National Park Service",
+      "license": "公有領域",
+      "page": "https://npgallery.nps.gov/AssetDetail/34f16b10-4949-4d45-a890-346f83fa599e",
+      "licenseUrl": "https://npgallery.nps.gov/AssetDetail/34f16b10-4949-4d45-a890-346f83fa599e",
+      "width": 960,
+      "height": 720
     },
     "bend": {
       "name": "馬蹄灣",
-      "src": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Horseshoe_bend_%28Unsplash%29.jpg",
-      "author": "原作者詳見來源頁",
-      "license": "CC0",
-      "page": "https://commons.wikimedia.org/wiki/File:Horseshoe_bend_(Unsplash).jpg",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      "src": "assets/images/bend.webp",
+      "author": "U.S. National Park Service",
+      "license": "公有領域",
+      "page": "https://npgallery.nps.gov/AssetDetail/6ff25435-8cc4-4630-bef5-93555cfae738",
+      "licenseUrl": "https://npgallery.nps.gov/AssetDetail/6ff25435-8cc4-4630-bef5-93555cfae738",
+      "width": 1200,
+      "height": 898
+    },
+    "mojave": {
+      "name": "莫哈維沙漠地景",
+      "src": "assets/images/mojave.webp",
+      "author": "U.S. National Park Service",
+      "license": "公有領域",
+      "page": "https://npgallery.nps.gov/AssetDetail/295bce04-0351-4da5-b108-1672f483d551",
+      "licenseUrl": "https://npgallery.nps.gov/AssetDetail/295bce04-0351-4da5-b108-1672f483d551",
+      "width": 1200,
+      "height": 900
+    },
+    "hollywood": {
+      "name": "好萊塢標誌",
+      "src": "assets/images/hollywood.webp",
+      "author": "The Library of Congress, Carol M. Highsmith Archive",
+      "license": "公有領域（依典藏館要求保留來源署名）",
+      "page": "https://www.loc.gov/item/2013632715/",
+      "licenseUrl": "https://www.loc.gov/item/00650024/",
+      "width": 960,
+      "height": 640
+    },
+    "palace": {
+      "name": "舊金山藝術宮及城市空拍",
+      "src": "assets/images/palace.webp",
+      "author": "The Library of Congress, Carol M. Highsmith Archive",
+      "license": "公有領域（依典藏館要求保留來源署名）",
+      "page": "https://www.loc.gov/item/2011633073/",
+      "licenseUrl": "https://www.loc.gov/item/00650024/",
+      "width": 824,
+      "height": 635
     }
   },
   "source": "雄獅旅遊團號 27AB204CIA-T，2026/12/09 更新，20 頁展開版 PDF，頁 2、11–20",
