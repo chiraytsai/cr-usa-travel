@@ -2,10 +2,6 @@ name: Import local travel photos
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/import-travel-photos.yml'
 
 permissions:
   contents: write
