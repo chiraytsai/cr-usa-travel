@@ -1,0 +1,104 @@
+[
+  {
+    "key": "coast",
+    "name": "金門大橋",
+    "file": "coast.jpg",
+    "author": "Carol M. Highsmith / Library of Congress",
+    "license": "無已知出版限制",
+    "page": "https://www.loc.gov/item/2011636129/",
+    "catalog": "https://www.loc.gov/item/2011636129/?fo=json",
+    "activate": true,
+    "path": "assets/images/coast.webp",
+    "bytes": 51378,
+    "dimensions": [
+      1200,
+      934
+    ],
+    "source": "https://www.loc.gov/item/2011636129/"
+  },
+  {
+    "key": "canyon",
+    "name": "大峽谷南緣・Moran Point",
+    "file": "canyon.jpg",
+    "author": "U.S. National Park Service",
+    "license": "公有領域",
+    "page": "https://npgallery.nps.gov/AssetDetail/34f16b10-4949-4d45-a890-346f83fa599e",
+    "url": "https://npgallery.nps.gov/GetAsset/34f16b10-4949-4d45-a890-346f83fa599e/original",
+    "activate": true,
+    "path": "assets/images/canyon.webp",
+    "bytes": 151246,
+    "dimensions": [
+      960,
+      720
+    ],
+    "source": "https://npgallery.nps.gov/AssetDetail/34f16b10-4949-4d45-a890-346f83fa599e"
+  },
+  {
+    "key": "bend",
+    "name": "馬蹄灣",
+    "file": "bend.jpg",
+    "author": "U.S. National Park Service",
+    "license": "公有領域",
+    "page": "https://npgallery.nps.gov/AssetDetail/6ff25435-8cc4-4630-bef5-93555cfae738",
+    "url": "https://npgallery.nps.gov/GetAsset/6ff25435-8cc4-4630-bef5-93555cfae738/original",
+    "activate": true,
+    "path": "assets/images/bend.webp",
+    "bytes": 141638,
+    "dimensions": [
+      1200,
+      898
+    ],
+    "source": "https://npgallery.nps.gov/AssetDetail/6ff25435-8cc4-4630-bef5-93555cfae738"
+  },
+  {
+    "key": "mojave",
+    "name": "莫哈維沙漠地景",
+    "file": "mojave.jpg",
+    "author": "U.S. National Park Service",
+    "license": "公有領域",
+    "page": "https://npgallery.nps.gov/AssetDetail/295bce04-0351-4da5-b108-1672f483d551",
+    "url": "https://npgallery.nps.gov/GetAsset/295bce04-0351-4da5-b108-1672f483d551/original",
+    "activate": false,
+    "path": "assets/images/mojave.webp",
+    "bytes": 139704,
+    "dimensions": [
+      1200,
+      900
+    ],
+    "source": "https://npgallery.nps.gov/AssetDetail/295bce04-0351-4da5-b108-1672f483d551"
+  },
+  {
+    "key": "hollywood",
+    "name": "好萊塢標誌",
+    "file": "hollywood.jpg",
+    "author": "Carol M. Highsmith / Library of Congress",
+    "license": "無已知出版限制",
+    "page": "https://www.loc.gov/item/2013632715/",
+    "catalog": "https://www.loc.gov/item/2013632715/?fo=json",
+    "activate": false,
+    "path": "assets/images/hollywood.webp",
+    "bytes": 116680,
+    "dimensions": [
+      960,
+      640
+    ],
+    "source": "https://www.loc.gov/item/2013632715/"
+  },
+  {
+    "key": "palace",
+    "name": "舊金山藝術宮及城市空拍",
+    "file": "palace.jpg",
+    "author": "Carol M. Highsmith / Library of Congress",
+    "license": "無已知出版限制",
+    "page": "https://www.loc.gov/item/2011633073/",
+    "catalog": "https://www.loc.gov/item/2011633073/?fo=json",
+    "activate": false,
+    "path": "assets/images/palace.webp",
+    "bytes": 86042,
+    "dimensions": [
+      824,
+      635
+    ],
+    "source": "https://www.loc.gov/item/2011633073/"
+  }
+]
